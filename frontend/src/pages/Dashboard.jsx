@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchCurrentUser, fetchWebsites } from '../services/api';
 import { Globe, FileText, Users, Cpu, Palette, Rocket, User, Zap, ArrowRight, Pencil } from 'lucide-react';
 import RenameWebsiteModal from '../components/RenameWebsiteModal';
+import { EMPTY_STRING } from '../constants/common.js';
 
 function formatLimit(limit) {
     return limit === -1 ? '∞' : limit;
@@ -162,7 +163,7 @@ export default function DashboardPage() {
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
                                         <span style={{ color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{m.label}</span>
                                         <span className="mono" style={{ fontWeight: 600, color: 'var(--text-high)' }}>
-                                            {m.used}{m.unit || ''} / {m.total === -1 ? `Unlimited${m.unit || ''}` : `${m.total}${m.unit || ''}`}
+                                            {m.used}{m.unit || EMPTY_STRING} / {m.total === -1 ? `Unlimited${m.unit || EMPTY_STRING}` : `${m.total}${m.unit || EMPTY_STRING}`}
                                         </span>
                                     </div>
                                     <div style={{ height: 4, background: 'var(--bg-primary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-hard)', overflow: 'hidden' }}>

@@ -3,6 +3,7 @@ import { User, Clock, Code, ArrowLeft, Eye } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { fetchWebsite, fetchVersions, rollbackVersion } from '../services/api';
 import apiClient from '../services/apiClient';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function VersionsPage() {
     const { id } = useParams();
@@ -42,7 +43,7 @@ export default function VersionsPage() {
     async function handlePreview(versionNumber) {
         try {
             const res = await apiClient.get(`/websites/${id}/versions/${versionNumber}/html`);
-            const html = res.data?.data?.html || '';
+            const html = res.data?.data?.html || EMPTY_STRING;
             setPreviewHtml(html);
         } catch {
             alert('Failed to load version preview');
@@ -72,7 +73,7 @@ export default function VersionsPage() {
                     <button className="btn btn-ghost mono" style={{ textTransform: 'uppercase', display:'flex', alignItems:'center', gap:4 }} onClick={() => navigate(`/dashboard/websites/${id}`)}><ArrowLeft size={14}/> Back</button>
                     <div>
                         <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', textTransform: 'uppercase', marginBottom: 8 }}>Version History</h1>
-                        <p className="mono" style={{ color: 'var(--text-muted)', fontSize: 13, textTransform: 'uppercase' }}>{website.name} · {versions.length} version{versions.length !== 1 ? 's' : ''}</p>
+                        <p className="mono" style={{ color: 'var(--text-muted)', fontSize: 13, textTransform: 'uppercase' }}>{website.name} · {versions.length} version{versions.length !== 1 ? 's' : EMPTY_STRING}</p>
                     </div>
                 </div>
             </div>
@@ -98,7 +99,7 @@ export default function VersionsPage() {
                                             {isActive && <span className="badge mono" style={{ background: 'var(--text-high)', color: 'var(--bg-primary)', textTransform: 'uppercase' }}>Active</span>}
                                         </div>
                                         <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 16, color: 'var(--text-high)', fontStyle: 'italic' }}>
-                                            "{(v.prompt || 'Manual edit').slice(0, 100)}{(v.prompt || '').length > 100 ? '...' : ''}"
+                                            "{(v.prompt || 'Manual edit').slice(0, 100)}{(v.prompt || EMPTY_STRING).length > 100 ? '...' : EMPTY_STRING}"
                                         </p>
                                         <div className="mono" style={{ display: 'flex', gap: 24, fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', flexWrap: 'wrap' }}>
                                             <span style={{display:'flex',alignItems:'center',gap:4}}><User size={12}/> {website?.name || 'Website'}</span>

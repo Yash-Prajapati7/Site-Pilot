@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
-import { AUTH_CONSTANTS, ROLES, ROLE_LEVEL, ADMIN_ROLES, USER_STATUS } from '../config/constants.js';
+import { AUTH_CONSTANTS, ROLES, ROLE_LEVEL, ADMIN_ROLES, USER_STATUS, EMPTY_STRING } from '../config/constants.js';
 
 function getToken(req) {
   const authHeader = req.headers.authorization;
@@ -16,7 +16,7 @@ async function hydrateUser(decoded) {
 
 export function generateToken(user) {
   const userId = String(user._id);
-  const tenantId = String(user.tenantId?._id || user.tenantId || '');
+  const tenantId = String(user.tenantId?._id || user.tenantId || EMPTY_STRING);
   const role = user.role || ROLES.EDITOR;
   return jwt.sign({ id: userId, userId, tenantId, role }, process.env.JWT_SECRET, { expiresIn: AUTH_CONSTANTS.TOKEN_EXPIRY });
 }

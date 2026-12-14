@@ -3,6 +3,7 @@ import SiteBackend from '../models/SiteBackend.js';
 import Website from '../models/Website.js';
 import { analyzeAndGenerateBackendSchema } from '../services/agentFlow.js';
 import { auth } from '../middleware/auth.js';
+import { EMPTY_STRING } from '../config/constants.js';
 
 const router = express.Router();
 
@@ -59,7 +60,7 @@ router.post('/:websiteId/generate', auth, async (req, res) => {
         const dataMap = {};
         for (const endpoint of schema.endpoints) {
             if (endpoint.method === 'GET' && endpoint.sampleData?.length > 0) {
-                const collName = endpoint.path.replace(/^\//, '');
+                const collName = endpoint.path.replace(/^\//, EMPTY_STRING);
                 dataMap[collName] = endpoint.sampleData;
             }
         }

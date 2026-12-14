@@ -5,7 +5,7 @@ import ActivityLog from '../models/ActivityLog.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
 import { normalizeSlug, normalizeName } from '../utility/normalize.js';
-import { ENTITY_TYPE, ACTIVITY_ACTION } from '../config/constants.js';
+import { ENTITY_TYPE, ACTIVITY_ACTION, EMPTY_STRING } from '../config/constants.js';
 
 const router = express.Router();
 
@@ -32,7 +32,7 @@ router.post('/', auth, requirePermission('page.create'), async (req, res) => {
         const slug = normalizeSlug(title);
         const page = await Page.create({
             title: normalizeName(title), slug, website: websiteId, tenant: req.tenantId,
-            components: components || [], generatedHTML: generatedHTML || '',
+            components: components || [], generatedHTML: generatedHTML || EMPTY_STRING,
         });
         tenant.usage.pages += 1;
         await tenant.save();

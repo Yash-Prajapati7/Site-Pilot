@@ -1,3 +1,4 @@
+import { EMPTY_STRING } from '../constants/common.js';
 // ─── Skeletal Template Builder — Design System Definitions & Payload Compiler ─
 // Compiles a structured, instruction-rich prompt for the Gemini API that ensures
 // a single self-contained HTML file output with embedded CSS + JS.
@@ -939,17 +940,17 @@ export function compilePayload({ mode, templateId, selections, userPrompt }) {
 
     const enhancedPrompt = [
       BASE_REQUIREMENTS,
-      '',
+      EMPTY_STRING,
       `╔══════════════════════════════════════════════════════════╗`,
       `║  DESIGN SYSTEM: ${template.name.toUpperCase()} — ${template.subtitle.toUpperCase()}`,
       `╚══════════════════════════════════════════════════════════╝`,
       (template.designInstructions || template.geminiInstructions).trim(),
-      '',
+      EMPTY_STRING,
       `╔══════════════════════════════════════════════════════════╗`,
       `║  PAGE SECTIONS (include ALL, in this exact order)        ║`,
       `╚══════════════════════════════════════════════════════════╝`,
       template.sections.map((s, i) => `  ${i + 1}. ${s}`).join('\n'),
-      '',
+      EMPTY_STRING,
       `╔══════════════════════════════════════════════════════════╗`,
       `║  USER'S WEBSITE REQUEST                                  ║`,
       `╚══════════════════════════════════════════════════════════╝`,
@@ -995,14 +996,14 @@ export function compilePayload({ mode, templateId, selections, userPrompt }) {
 
     const enhancedPrompt = [
       BASE_REQUIREMENTS,
-      '',
+      EMPTY_STRING,
       `╔══════════════════════════════════════════════════════════╗`,
       `║  PAGE COMPONENT SPECIFICATIONS                           ║`,
       `╚══════════════════════════════════════════════════════════╝`,
       'Build each section EXACTLY as described. Ensure visual consistency — pick ONE cohesive color palette and font pairing for the entire page.',
-      '',
+      EMPTY_STRING,
       orderedHints.join('\n\n'),
-      '',
+      EMPTY_STRING,
       `╔══════════════════════════════════════════════════════════╗`,
       `║  USER'S WEBSITE REQUEST                                  ║`,
       `╚══════════════════════════════════════════════════════════╝`,

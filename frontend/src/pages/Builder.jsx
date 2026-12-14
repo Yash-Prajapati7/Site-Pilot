@@ -4,6 +4,7 @@ import { fetchCurrentUser, generateAIWebsite, fetchWebsite, generateBackendForWe
 import { ArrowLeft, Bot, Coffee, Rocket, Palette, ShoppingCart, Hospital, BookOpen, Scale, Lightbulb, Monitor, Smartphone, Tablet, Check, BarChart, Layers, Server, History, Download, Eye, EyeOff } from 'lucide-react';
 import SkeletalTemplateBuilder from '../components/SkeletalTemplateBuilder';
 import apiClient from '../services/apiClient';
+import { EMPTY_STRING } from '../constants/common.js';
 
 const STARTER_PROMPTS = [
     { icon: <Coffee size={24} />, label: 'Restaurant Website', prompt: 'Build a modern restaurant website for an Italian fine dining restaurant called Bella Cucina' },
@@ -123,9 +124,9 @@ export default function BuilderPage() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const [messages, setMessages] = useState([]);
-    const [prompt, setPrompt] = useState('');
+    const [prompt, setPrompt] = useState(EMPTY_STRING);
     const [streaming, setStreaming] = useState(false);
-    const [generatedHTML, setGeneratedHTML] = useState('');
+    const [generatedHTML, setGeneratedHTML] = useState(EMPTY_STRING);
     const [viewMode, setViewMode] = useState('preview');
     const [previewDevice, setPreviewDevice] = useState('desktop');
     const [history, setHistory] = useState([]);
@@ -133,10 +134,10 @@ export default function BuilderPage() {
     const [aiUsage, setAiUsage] = useState(null);
     const [templatePayload, setTemplatePayload] = useState(null);
     const [showTemplateBuilder, setShowTemplateBuilder] = useState(true);
-    const [projectName, setProjectName] = useState('');
+    const [projectName, setProjectName] = useState(EMPTY_STRING);
     const [currentVersion, setCurrentVersion] = useState(1);
     const [pipeline, setPipeline] = useState(DEFAULT_PIPELINE);
-    const [backendInfo, setBackendInfo] = useState('');
+    const [backendInfo, setBackendInfo] = useState(EMPTY_STRING);
     const [showPreviewPane, setShowPreviewPane] = useState(true);
     const [isWideScreen, setIsWideScreen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1200 : true);
     const [isMobileScreen, setIsMobileScreen] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
@@ -178,7 +179,7 @@ export default function BuilderPage() {
         }));
 
         const endpointCount = backendResult.backend?.apiDefinition?.endpoints?.length || 0;
-        setBackendInfo(`Generated ${endpointCount} backend endpoint${endpointCount === 1 ? '' : 's'} with ${backendResult.generation?.provider || 'groq'}.`);
+        setBackendInfo(`Generated ${endpointCount} backend endpoint${endpointCount === 1 ? EMPTY_STRING : 's'} with ${backendResult.generation?.provider || 'groq'}.`);
     }
 
     useEffect(() => {
@@ -203,7 +204,7 @@ export default function BuilderPage() {
                     }
 
                     if (forceTemplateSelector) {
-                        setGeneratedHTML('');
+                        setGeneratedHTML(EMPTY_STRING);
                         setMessages([]);
                         setHistory([]);
                         setTemplatePayload(null);
@@ -220,7 +221,7 @@ export default function BuilderPage() {
 
                         if (promptHistory.length > 0) {
                             setHistory(promptHistory.map(entry => ({
-                                prompt: entry?.prompt || '',
+                                prompt: entry?.prompt || EMPTY_STRING,
                                 businessType: 'ai-generated',
                             })).filter(entry => entry.prompt));
                         }
@@ -280,7 +281,7 @@ export default function BuilderPage() {
                             }
                         }));
                         const endpointCount = backendRes.data.data?.apiDefinition?.endpoints?.length || 0;
-                        setBackendInfo(`Existing dynamic backend detected with ${endpointCount} endpoint${endpointCount === 1 ? '' : 's'}.`);
+                        setBackendInfo(`Existing dynamic backend detected with ${endpointCount} endpoint${endpointCount === 1 ? EMPTY_STRING : 's'}.`);
                     }
                 } catch {
                     // no backend generated yet
@@ -300,10 +301,10 @@ export default function BuilderPage() {
         handleSend(null, payload);
     }
 
-    async function handleSend(promptText, injectedPayload, overrideHTML = '') {
+    async function handleSend(promptText, injectedPayload, overrideHTML = EMPTY_STRING) {
         const text = promptText || prompt;
         const activePayload = injectedPayload || templatePayload;
-        const userEnteredPrompt = text?.trim() || activePayload?.userPrompt?.trim() || '';
+        const userEnteredPrompt = text?.trim() || activePayload?.userPrompt?.trim() || EMPTY_STRING;
         const promptToSend = userEnteredPrompt || 'Generate website';
         if (!promptToSend?.trim() || streaming) return;
 
@@ -321,11 +322,11 @@ export default function BuilderPage() {
             templateName: activePayload?.templateName
         };
         setMessages(prev => [...prev, userMsg]);
-        setPrompt('');
+        setPrompt(EMPTY_STRING);
         setStreaming(true);
 
         const aiMsgId = Date.now();
-        setMessages(prev => [...prev, { role: 'assistant', content: '', streaming: true, id: aiMsgId, timestamp: new Date() }]);
+        setMessages(prev => [...prev, { role: 'assistant', content: EMPTY_STRING, streaming: true, id: aiMsgId, timestamp: new Date() }]);
 
         try {
             // Call the real backend → Vercel AI SDK, pass previous version for styling consistency

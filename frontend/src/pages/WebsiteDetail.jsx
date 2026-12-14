@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { fetchCurrentUser, fetchWebsites, fetchPages, deployWebsite, removePageById, modifyWebsite } from '../services/api';
 import { ArrowLeft, Globe, Paintbrush, Rocket } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function WebsiteDetailPage() {
     const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function WebsiteDetailPage() {
     const [activeTab, setActiveTab] = useState('pages');
     const [deploying, setDeploying] = useState(false);
     const [showAddPagePrompt, setShowAddPagePrompt] = useState(false);
-    const [settingsForm, setSettingsForm] = useState({ name: '', favicon: '', language: 'en' });
+    const [settingsForm, setSettingsForm] = useState({ name: EMPTY_STRING, favicon: EMPTY_STRING, language: 'en' });
     const [savingSettings, setSavingSettings] = useState(false);
 
     useEffect(() => { loadData(); }, [id]);
@@ -28,8 +29,8 @@ export default function WebsiteDetailPage() {
 
         if (currentWebsite) {
             setSettingsForm({
-                name: currentWebsite.name || '',
-                favicon: currentWebsite.settings?.favicon || '',
+                name: currentWebsite.name || EMPTY_STRING,
+                favicon: currentWebsite.settings?.favicon || EMPTY_STRING,
                 language: currentWebsite.settings?.language || 'en',
             });
         }
@@ -117,7 +118,7 @@ export default function WebsiteDetailPage() {
                             <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', textTransform: 'uppercase' }}>{website.name}</h1>
                             <span className="badge mono" style={{ textTransform: 'uppercase' }}>{website.status}</span>
                         </div>
-                        <p className="mono" style={{ color: 'var(--text-muted)', fontSize: 13, textTransform: 'uppercase' }}>{website.domain?.subdomain}{website.domain?.custom ? ` · ${website.domain.custom}` : ''}</p>
+                        <p className="mono" style={{ color: 'var(--text-muted)', fontSize: 13, textTransform: 'uppercase' }}>{website.domain?.subdomain}{website.domain?.custom ? ` · ${website.domain.custom}` : EMPTY_STRING}</p>
                     </div>
                 </div>
                 <div style={{ display: 'flex', gap: 16 }}>
@@ -161,7 +162,7 @@ export default function WebsiteDetailPage() {
                                         <td style={{ padding: '16px 24px' }}><span className="badge mono" style={{ textTransform: 'uppercase' }}>{page.status}</span></td>
                                         <td style={{ padding: '16px 24px' }}>
                                             <div style={{ display: 'flex', gap: 8 }}>
-                                                <button className="btn btn-ghost btn-sm mono" style={{ textTransform: 'uppercase' }} onClick={() => navigate(`/dashboard/websites/${id}/builder${page.isVirtual ? '' : `?page=${page.id}`}`)}>{page.isVirtual ? 'Open Builder' : 'Edit'}</button>
+                                                <button className="btn btn-ghost btn-sm mono" style={{ textTransform: 'uppercase' }} onClick={() => navigate(`/dashboard/websites/${id}/builder${page.isVirtual ? EMPTY_STRING : `?page=${page.id}`}`)}>{page.isVirtual ? 'Open Builder' : 'Edit'}</button>
                                                 {!page.isVirtual && <button className="btn btn-ghost btn-sm mono" style={{ color: 'var(--error)', textTransform: 'uppercase' }} onClick={() => handleDeletePage(page.id)}>Delete</button>}
                                             </div>
                                         </td>

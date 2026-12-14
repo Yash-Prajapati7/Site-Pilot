@@ -5,7 +5,7 @@ import ActivityLog from '../models/ActivityLog.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
 import { normalizeSlug, normalizeName } from '../utility/normalize.js';
-import { JS_TYPES, ENTITY_TYPE, ACTIVITY_ACTION } from '../config/constants.js';
+import { JS_TYPES, ENTITY_TYPE, ACTIVITY_ACTION, EMPTY_STRING } from '../config/constants.js';
 
 const router = express.Router();
 
@@ -68,7 +68,7 @@ router.put('/:id', auth, requirePermission('website.edit'), async (req, res) => 
         const previousSlug = website.slug;
 
         if (req.body.name !== undefined) {
-            const rawName = typeof req.body.name === JS_TYPES.STRING ? req.body.name.trim() : '';
+            const rawName = typeof req.body.name === JS_TYPES.STRING ? req.body.name.trim() : EMPTY_STRING;
             if (!rawName) {
                 return res.status(400).json({ success: false, error: 'Website name cannot be empty' });
             }
@@ -133,7 +133,7 @@ router.get('/:id/chat', auth, async (req, res) => {
         data: {
             chatHistory: website.chatHistory || [],
             promptHistory: website.promptHistory || [],
-            generatedHTML: website.generatedHTML || '',
+            generatedHTML: website.generatedHTML || EMPTY_STRING,
             currentVersion: website.currentVersion || 1,
         }
     });

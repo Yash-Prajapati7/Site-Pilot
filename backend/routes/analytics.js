@@ -4,12 +4,13 @@ import Website from '../models/Website.js';
 import Deployment from '../models/Deployment.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
+import { CONTENT_STATUS } from '../config/constants.js';
 
 const router = express.Router();
 
 router.get('/', auth, requirePermission('analytics.view'), async (req, res) => {
     const websiteCount = await Website.countDocuments({ tenant: req.tenantId });
-    const publishedCount = await Website.countDocuments({ tenant: req.tenantId, status: 'published' });
+    const publishedCount = await Website.countDocuments({ tenant: req.tenantId, status: CONTENT_STATUS.PUBLISHED });
     const deployCount = await Deployment.countDocuments({ tenant: req.tenantId });
 
     const days = 30;

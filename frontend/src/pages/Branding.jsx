@@ -3,6 +3,7 @@ import { Palette, Type, Image, UploadCloud, Save, Briefcase, X, AlignLeft, Code,
 import toast from 'react-hot-toast';
 import { fetchCurrentUser, fetchBranding, modifyTenant, uploadLogo } from '../services/api';
 import { formatINR } from '../lib/currency';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function BrandingPage() {
     const [user, setUser] = useState(null);
@@ -11,7 +12,7 @@ export default function BrandingPage() {
     const [uploading, setUploading] = useState(false);
     const [loading, setLoading] = useState(true);
     const [copiedHex, setCopiedHex] = useState(null);
-    const [serviceForm, setServiceForm] = useState({ name: '', description: '', price: '' });
+    const [serviceForm, setServiceForm] = useState({ name: EMPTY_STRING, description: EMPTY_STRING, price: EMPTY_STRING });
     const logoInputRef = useRef(null);
 
     useEffect(() => {
@@ -146,7 +147,7 @@ export default function BrandingPage() {
             ...prev,
             services: [...(prev.services || []), newService],
         }));
-        setServiceForm({ name: '', description: '', price: '' });
+        setServiceForm({ name: EMPTY_STRING, description: EMPTY_STRING, price: EMPTY_STRING });
         toast.success(`Service "${newService.name}" added`);
     }
 
@@ -169,7 +170,7 @@ export default function BrandingPage() {
         { key: 'textColor', label: 'Text Color', defaultHex: '#ffffff' },
     ];
 
-    const parsedPalette = parseCssColorVariables(branding.userProvidedColorPallete || '');
+    const parsedPalette = parseCssColorVariables(branding.userProvidedColorPallete || EMPTY_STRING);
 
     const brandName = branding.brandName || branding.companyName || user?.tenant?.name || 'Company';
     const brandDescription = branding.brandDescription || branding.companyDescription || 'Your tagline or mission statement goes here';
@@ -207,11 +208,11 @@ export default function BrandingPage() {
                         <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 24, textTransform: 'uppercase', letterSpacing: '0.05em' }}><AlignLeft size={16}/> Brand Details</h3>
                         <div style={{ marginBottom: 16 }}>
                             <label className="mono" style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Brand Name</label>
-                            <input className="input" type="text" placeholder={user?.tenant?.name || 'Company Name'} value={branding.brandName || ''} onChange={e => setBranding({ ...branding, brandName: e.target.value })} style={{ width: '100%' }} />
+                            <input className="input" type="text" placeholder={user?.tenant?.name || 'Company Name'} value={branding.brandName || EMPTY_STRING} onChange={e => setBranding({ ...branding, brandName: e.target.value })} style={{ width: '100%' }} />
                         </div>
                         <div>
                             <label className="mono" style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tagline / Description</label>
-                            <textarea className="input" placeholder="Your brand's mission statement" value={branding.brandDescription || ''} onChange={e => setBranding({ ...branding, brandDescription: e.target.value })} style={{ width: '100%', minHeight: 60, fontFamily: 'Inter', fontSize: 13 }} />
+                            <textarea className="input" placeholder="Your brand's mission statement" value={branding.brandDescription || EMPTY_STRING} onChange={e => setBranding({ ...branding, brandDescription: e.target.value })} style={{ width: '100%', minHeight: 60, fontFamily: 'Inter', fontSize: 13 }} />
                         </div>
                     </div>
 
@@ -240,7 +241,7 @@ export default function BrandingPage() {
                         <textarea 
                             className="input mono" 
                             placeholder={`:root {\n  --color-1: #6C63FF;\n  --color-2: #7D6AFF;\n  --color-3: #9C87FF;\n  --color-4: #B8A9FF;\n  --color-5: #D4CBFF;\n}`}
-                            value={branding.userProvidedColorPallete || ''} 
+                            value={branding.userProvidedColorPallete || EMPTY_STRING} 
                             onChange={e => setBranding({ ...branding, userProvidedColorPallete: e.target.value })} 
                             style={{ width: '100%', minHeight: 120, fontSize: 12, lineHeight: 1.5, background: 'var(--bg-primary)', padding: 12, resize: 'vertical' }} 
                         />

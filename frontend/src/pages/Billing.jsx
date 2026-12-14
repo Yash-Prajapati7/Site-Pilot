@@ -3,6 +3,7 @@ import { fetchBilling, changePlan } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import { formatINR } from '../lib/currency';
 import { PLAN_DEFINITIONS } from '../lib/plans';
+import { EMPTY_STRING } from '../constants/common.js';
 
 function mergePlans(apiPlans) {
     if (!Array.isArray(apiPlans) || apiPlans.length === 0) return PLAN_DEFINITIONS;
@@ -27,13 +28,13 @@ export default function BillingPage() {
     const [loading, setLoading] = useState(true);
     const [showUpgrade, setShowUpgrade] = useState(false);
     const [showPayment, setShowPayment] = useState(false);
-    const [selectedPlan, setSelectedPlan] = useState('');
+    const [selectedPlan, setSelectedPlan] = useState(EMPTY_STRING);
     const [processing, setProcessing] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(EMPTY_STRING);
 
     const loadBillingState = useCallback(async () => {
         setLoading(true);
-        setError('');
+        setError(EMPTY_STRING);
 
         await refreshUser();
         const billing = await fetchBilling();
@@ -68,7 +69,7 @@ export default function BillingPage() {
         if (!selectedPlan || processing) return;
 
         setProcessing(true);
-        setError('');
+        setError(EMPTY_STRING);
 
         const result = await changePlan({ planId: selectedPlan });
         if (!result.ok) {
@@ -111,7 +112,7 @@ export default function BillingPage() {
                         {subscription && (
                             <div className="mono" style={{ fontSize: 12, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                                 Status: <span style={{ color: 'var(--text-high)', fontWeight: 700 }}>Active</span>
-                                {subscription.renewalDate ? ` · Renews: ${subscription.renewalDate}` : ''}
+                                {subscription.renewalDate ? ` · Renews: ${subscription.renewalDate}` : EMPTY_STRING}
                             </div>
                         )}
                     </div>

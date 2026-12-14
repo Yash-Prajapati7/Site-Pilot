@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { CLOUDINARY_CONSTANTS } from '../config/constants.js';
+import { CLOUDINARY_CONSTANTS, EMPTY_STRING } from '../config/constants.js';
 
 // Configuration is auto-loaded from env vars by the server entry point,
 // but we explicitly call config here so this module is self-contained.
@@ -37,8 +37,8 @@ export async function deleteFromCloudinary(secureUrl) {
     // Extract public_id from URL like https://res.cloudinary.com/<cloud>/image/upload/v123/folder/filename.ext
     const parts = secureUrl.split(CLOUDINARY_CONSTANTS.UPLOAD_PATH_DELIMITER);
     if (parts.length < 2) return;
-    const publicIdWithExt = parts[1].replace(/^v\d+\//, '');  // strip version
-    const publicId = publicIdWithExt.replace(/\.[^/.]+$/, ''); // strip extension
+    const publicIdWithExt = parts[1].replace(/^v\d+\//, EMPTY_STRING);  // strip version
+    const publicId = publicIdWithExt.replace(/\.[^/.]+$/, EMPTY_STRING); // strip extension
     await cloudinary.uploader.destroy(publicId);
   } catch (err) {
     console.error(CLOUDINARY_CONSTANTS.DELETE_ERROR_LOG, err.message);

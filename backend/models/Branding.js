@@ -1,12 +1,13 @@
 import mongoose from 'mongoose';
+import { EMPTY_STRING } from '../config/constants.js';
 
 // ── Sub-document: Service ────────────────────────────────────────────────────
 const ServiceSchema = new mongoose.Schema(
   {
     name:        { type: String, required: true, trim: true },
-    description: { type: String, default: '' },
+    description: { type: String, default: EMPTY_STRING },
     price:       { type: Number, default: 0 },
-    icon:        { type: String, default: '' },
+    icon:        { type: String, default: EMPTY_STRING },
   },
   { timestamps: true }
 );
@@ -25,8 +26,8 @@ const ImageSchema = new mongoose.Schema(
 const BrandingSchema = new mongoose.Schema(
   {
     tenantId:           { type: mongoose.Schema.Types.ObjectId, ref: 'Tenant', required: true, unique: true, index: true },
-    companyName:        { type: String, default: '' },
-    companyDescription: { type: String, default: '' },
+    companyName:        { type: String, default: EMPTY_STRING },
+    companyDescription: { type: String, default: EMPTY_STRING },
     logo:               { type: String, default: null },
     favicon:            { type: String, default: null },
     // New field names for clearer semantics
@@ -39,7 +40,7 @@ const BrandingSchema = new mongoose.Schema(
     backgroundColor:    { type: String, default: '#1a1a2e' },
     fontHeading:        { type: String, default: 'Outfit' },
     fontBody:           { type: String, default: 'Inter' },
-    userProvidedColorPallete: { type: String, default: '' },
+    userProvidedColorPallete: { type: String, default: EMPTY_STRING },
     images:             [ImageSchema],
     services:           [ServiceSchema],
   },

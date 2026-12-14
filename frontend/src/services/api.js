@@ -14,6 +14,7 @@ import {
   normalizePlanUsage,
   toLegacyPlanLimits,
 } from '../lib/plans';
+import { EMPTY_STRING } from '../constants/common.js';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -83,7 +84,7 @@ function patchBrandingCache(tenantId, partial) {
 }
 
 function normalizeTenant(tenantPayload) {
-  const tenantId = String(tenantPayload?.id || tenantPayload?._id || '');
+  const tenantId = String(tenantPayload?.id || tenantPayload?._id || EMPTY_STRING);
   const planId = tenantPayload?.plan || 'free';
   const planConfig = getPlanById(planId);
   const incomingLimits = normalizePlanLimits(tenantPayload?.limits || DEFAULT_PLAN_LIMITS);
@@ -96,8 +97,8 @@ function normalizeTenant(tenantPayload) {
 
   return {
     id: tenantId,
-    name: tenantPayload?.name || '',
-    slug: tenantPayload?.slug || '',
+    name: tenantPayload?.name || EMPTY_STRING,
+    slug: tenantPayload?.slug || EMPTY_STRING,
     plan: planId,
     planPrice: Number.isFinite(Number(tenantPayload?.planPrice))
       ? Number(tenantPayload.planPrice)
@@ -110,7 +111,7 @@ function normalizeTenant(tenantPayload) {
       accentColor: '#f59e0b',
       headingFont: 'Outfit',
       bodyFont: 'Inter',
-      logo: '',
+      logo: EMPTY_STRING,
     },
     // Keep old field for pages that still read tenant.planLimits.
     planLimits: toLegacyPlanLimits(limits),
@@ -121,12 +122,12 @@ function normalizeTenant(tenantPayload) {
 function normalizeAuthenticatedUser(payload) {
   const tenant = normalizeTenant(payload?.tenant || {});
   const rawUser = payload?.user || {};
-  const userId = String(rawUser.id || rawUser._id || '');
+  const userId = String(rawUser.id || rawUser._id || EMPTY_STRING);
 
   return {
     ...rawUser,
     id: userId,
-    tenantId: tenant.id || String(rawUser.tenantId || ''),
+    tenantId: tenant.id || String(rawUser.tenantId || EMPTY_STRING),
     tenant,
   };
 }
@@ -145,7 +146,7 @@ function normalizeProject(proj) {
     id,
     _id: id,
     name: proj.name || 'Untitled',
-    description: proj.description || '',
+    description: proj.description || EMPTY_STRING,
     status: proj.status || 'draft',
     slug,
     domain: {
@@ -155,8 +156,8 @@ function normalizeProject(proj) {
       ssl: false,
     },
     settings: {
-      favicon: '',
-      seo: { title: proj.name, description: proj.description || '' },
+      favicon: EMPTY_STRING,
+      seo: { title: proj.name, description: proj.description || EMPTY_STRING },
     },
     pageCount: hasHTML ? 1 : 0,
     createdAt: proj.createdAt,
@@ -261,7 +262,7 @@ export async function fetchWebsite(projectId) {
 }
 
 /** Create a new project (returns normalised "website" object). */
-export async function createWebsite({ name, description = '' }) {
+export async function createWebsite({ name, description = EMPTY_STRING }) {
   const tenantId = getTenantId();
   if (!tenantId) return { ok: false, error: 'Not authenticated' };
   try {
@@ -311,7 +312,7 @@ function normalizePage(page) {
     id,
     _id: id,
     title: page.title || 'Untitled Page',
-    slug: page.slug || '',
+    slug: page.slug || EMPTY_STRING,
     components: page.components || [],
     version: page.version || 1,
     status: page.status || 'draft',
@@ -374,7 +375,7 @@ export async function removePageById(id) {
  * @param {string} previousHtml - Previous version's HTML for styling consistency
  * Returns { ok, html, versionNumber, usage } or { ok: false, error }.
  */
-export async function generateAIWebsite(prompt, history = [], projectId, previousHtml = '', options = {}) {
+export async function generateAIWebsite(prompt, history = [], projectId, previousHtml = EMPTY_STRING, options = {}) {
   const tenantId = getTenantId();
   if (!tenantId) return { ok: false, error: 'Not authenticated' };
   if (!projectId) return { ok: false, error: 'Project ID is required for generation' };
@@ -399,10 +400,10 @@ export async function generateAIWebsite(prompt, history = [], projectId, previou
     const version = resData.version;
     return {
       ok: true,
-      html: version.htmlCode || '',
+      html: version.htmlCode || EMPTY_STRING,
       versionNumber: version.versionNumber,
       businessType: 'ai-generated',
-      businessName: '',
+      businessName: EMPTY_STRING,
       usage: resData.usage || {
         used: Number(resData?.tenant?.usage?.aiGenerations || version.versionNumber || 0),
         limit: Number(resData?.tenant?.limits?.aiGenerations || DEFAULT_PLAN_LIMITS.aiGenerations),
@@ -544,7 +545,7 @@ export async function uploadLogo(file) {
 }
 
 /** Upload a gallery/content image. */
-export async function uploadImage(file, alt = '') {
+export async function uploadImage(file, alt = EMPTY_STRING) {
   const tenantId = getTenantId();
   if (!tenantId) return { ok: false, error: 'Not authenticated' };
   const formData = new FormData();
@@ -608,7 +609,7 @@ export async function fetchBilling() {
     const payments = invoices.map((invoice) => {
       const createdAt = invoice?.createdAt ? new Date(invoice.createdAt) : new Date();
       const brand = invoice?.paymentMethod?.brand || 'Card';
-      const last4 = invoice?.paymentMethod?.last4 ? ` •••• ${invoice.paymentMethod.last4}` : '';
+      const last4 = invoice?.paymentMethod?.last4 ? ` •••• ${invoice.paymentMethod.last4}` : EMPTY_STRING;
       return {
         date: createdAt.toLocaleDateString('en-IN'),
         amount: Number(invoice?.amount || 0),

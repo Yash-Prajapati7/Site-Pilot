@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchCurrentUser, fetchWebsites } from '../services/api';
 import { BarChart, Eye, User, RotateCcw, Clock, Bot, Smartphone, Image, FileText } from 'lucide-react';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function AnalyticsPage() {
     const [user, setUser] = useState(null);
     const [websites, setWebsites] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [selectedSite, setSelectedSite] = useState('');
+    const [selectedSite, setSelectedSite] = useState(EMPTY_STRING);
 
     useEffect(() => {
         async function init() {
@@ -15,7 +16,7 @@ export default function AnalyticsPage() {
             const w = await fetchWebsites();
             setUser(u.user);
             setWebsites(w.websites || []);
-            setSelectedSite(w.websites?.[0]?.id || '');
+            setSelectedSite(w.websites?.[0]?.id || EMPTY_STRING);
             setLoading(false);
         }
         init();

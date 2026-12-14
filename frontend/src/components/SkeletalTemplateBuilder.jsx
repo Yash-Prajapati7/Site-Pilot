@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Layers, Check, ArrowRight, ChevronRight } from 'lucide-react';
 import { PREBUILT_TEMPLATES, compilePayload } from '../lib/template-builder';
+import { EMPTY_STRING } from '../constants/common.js';
 
 // ─── Mini Wireframe: Template Preview ─────────────────────────────────────────
 function TemplateWireframe({ id }) {
@@ -646,7 +647,7 @@ function VariantWireframe({ section, variantIndex }) {
 // ─── Main Component ────────────────────────────────────────────────────────────
 export default function SkeletalTemplateBuilder({ onGenerate }) {
   const [selectedTemplate, setSelectedTemplate] = useState(null);
-  const [prompt, setPrompt] = useState('');
+  const [prompt, setPrompt] = useState(EMPTY_STRING);
   const [hoveredTemplate, setHoveredTemplate] = useState(null);
 
   function handleTemplateSelect(id) {

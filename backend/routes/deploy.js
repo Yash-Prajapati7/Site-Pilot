@@ -4,7 +4,13 @@ import Website from '../models/Website.js';
 import ActivityLog from '../models/ActivityLog.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
-import { ENTITY_TYPE, ACTIVITY_ACTION } from '../config/constants.js';
+import {
+    ENTITY_TYPE,
+    ACTIVITY_ACTION,
+    DEPLOYMENT_STATUS,
+    DEPLOYMENT_ENV,
+    CONTENT_STATUS,
+} from '../config/constants.js';
 
 const router = express.Router();
 const activeDeployments = new Map();
@@ -29,14 +35,14 @@ router.post('/', auth, requirePermission('deploy.create'), async (req, res) => {
             tenant: req.tenantId,
             deployedBy: req.user._id,
             version: website.currentVersion,
-            environment: environment || 'production',
+            environment: environment || DEPLOYMENT_ENV.PRODUCTION,
             changelog,
-            status: 'pending',
+            status: DEPLOYMENT_STATUS.PENDING,
             url: renderDeployUrl
         });
 
         activeDeployments.set(deployment._id.toString(), {
-            status: 'pending',
+            status: DEPLOYMENT_STATUS.PENDING,
             url: renderDeployUrl,
             publicIp: renderDeployUrl,
             steps: [
@@ -91,7 +97,7 @@ router.get('/:id/stream', auth, (req, res) => {
         }
         res.write('data: ' + JSON.stringify({ type: 'update', state: currentState }) + '\n\n');
 
-        if (currentState.status === 'live' || currentState.status === 'failed') {
+        if (currentState.status === DEPLOYMENT_STATUS.LIVE || currentState.status === DEPLOYMENT_STATUS.FAILED) {
             clearInterval(interval);
             setTimeout(() => {
                 activeDeployments.delete(deployId);
@@ -114,7 +120,7 @@ router.post('/:id/rollback', auth, requirePermission('deploy.rollback'), async (
         deployedBy: req.user._id,
         version: deployment.version,
         environment: deployment.environment,
-        status: 'live',
+        status: DEPLOYMENT_STATUS.LIVE,
         rollbackFrom: deployment.version,
         buildTime: 2,
         url: deployment.url,
@@ -129,8 +135,8 @@ async function runDeploymentPipeline(deployment, website) {
     if (!state) return;
 
     try {
-        state.status = 'building';
-        await Deployment.findByIdAndUpdate(dId, { status: 'building' });
+        state.status = DEPLOYMENT_STATUS.BUILDING;
+        await Deployment.findByIdAndUpdate(dId, { status: DEPLOYMENT_STATUS.BUILDING });
 
         updateStep(state, 'extract', 'running');
         await delay(1200);
@@ -149,8 +155,8 @@ async function runDeploymentPipeline(deployment, website) {
         await delay(1500);
         updateStep(state, 'push', 'done', 1.5);
 
-        state.status = 'deploying';
-        await Deployment.findByIdAndUpdate(dId, { status: 'deploying' });
+        state.status = DEPLOYMENT_STATUS.DEPLOYING;
+        await Deployment.findByIdAndUpdate(dId, { status: DEPLOYMENT_STATUS.DEPLOYING });
         updateStep(state, 'map', 'running');
         await delay(2000);
         state.steps[3].logs = state.steps[3].logs || [];
@@ -159,16 +165,16 @@ async function runDeploymentPipeline(deployment, website) {
         state.steps[3].logs.push('✓ Binding to Public Host IP ' + state.publicIp);
         updateStep(state, 'map', 'done', 3.0);
 
-        state.status = 'live';
-        await Deployment.findByIdAndUpdate(dId, { status: 'live', buildTime: 8.1, url: state.url });
+        state.status = DEPLOYMENT_STATUS.LIVE;
+        await Deployment.findByIdAndUpdate(dId, { status: DEPLOYMENT_STATUS.LIVE, buildTime: 8.1, url: state.url });
 
-        website.status = 'published';
+        website.status = CONTENT_STATUS.PUBLISHED;
         website.publishedAt = new Date();
         website.publishedVersion = website.currentVersion;
         await website.save();
     } catch {
-        state.status = 'failed';
-        await Deployment.findByIdAndUpdate(dId, { status: 'failed' });
+        state.status = DEPLOYMENT_STATUS.FAILED;
+        await Deployment.findByIdAndUpdate(dId, { status: DEPLOYMENT_STATUS.FAILED });
     }
 }
 

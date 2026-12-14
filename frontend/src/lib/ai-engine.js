@@ -1,3 +1,4 @@
+import { EMPTY_STRING } from '../constants/common.js';
 // AI Engine - Template-based intelligent generation
 const BUSINESS_TEMPLATES = {
     restaurant: {
@@ -183,9 +184,9 @@ function detectBusinessType(prompt) {
 }
 
 export function generateLayout(businessType, prompt, businessName) {
-    const type = businessType || detectBusinessType(prompt || '');
+    const type = businessType || detectBusinessType(prompt || EMPTY_STRING);
     const template = BUSINESS_TEMPLATES[type] || BUSINESS_TEMPLATES.general;
-    const ctx = { businessName: businessName || 'Your Business', contentHint: template.contentHints?.hero || '' };
+    const ctx = { businessName: businessName || 'Your Business', contentHint: template.contentHints?.hero || EMPTY_STRING };
     const components = template.layouts.map((compType) => {
         const generator = COMPONENT_GENERATORS[compType];
         if (!generator) return null;

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { fetchCurrentUser, fetchTeam, inviteUser } from '../services/api';
 import { UserPlus, X, Shield, Eye, Pencil, Crown, Lock } from 'lucide-react';
 import { ROLE_META, PERMISSIONS } from '../lib/constants';
+import { EMPTY_STRING } from '../constants/common.js';
 
 // Convert ROLE_META to array for easier iteration
 const ROLES = Object.values(ROLE_META);
@@ -28,9 +29,9 @@ export default function TeamPage() {
     const [showCreate, setShowCreate]   = useState(false);
     const [showPerms, setShowPerms]     = useState(false);
     const [saving, setSaving]           = useState(false);
-    const [createError, setCreateError] = useState('');
-    const [createSuccess, setCreateSuccess] = useState('');
-    const [form, setForm]               = useState({ name: '', email: '', password: '', role: 'editor' });
+    const [createError, setCreateError] = useState(EMPTY_STRING);
+    const [createSuccess, setCreateSuccess] = useState(EMPTY_STRING);
+    const [form, setForm]               = useState({ name: EMPTY_STRING, email: EMPTY_STRING, password: EMPTY_STRING, role: 'editor' });
 
     useEffect(() => { loadData(); }, []);
 
@@ -50,13 +51,13 @@ export default function TeamPage() {
             setCreateError('Name, email and password are required.');
             return;
         }
-        setSaving(true); setCreateError(''); setCreateSuccess('');
+        setSaving(true); setCreateError(EMPTY_STRING); setCreateSuccess(EMPTY_STRING);
         const result = await inviteUser(form);
         if (result.ok) {
             setCreateSuccess(`✓ Account created for ${form.email} (${form.role})`);
-            setForm({ name: '', email: '', password: '', role: 'editor' });
+            setForm({ name: EMPTY_STRING, email: EMPTY_STRING, password: EMPTY_STRING, role: 'editor' });
             loadData();
-            setTimeout(() => { setShowCreate(false); setCreateSuccess(''); }, 2000);
+            setTimeout(() => { setShowCreate(false); setCreateSuccess(EMPTY_STRING); }, 2000);
         } else {
             setCreateError(result.error || 'Failed to create user.');
         }

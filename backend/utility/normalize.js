@@ -1,4 +1,4 @@
-import { JS_TYPES } from '../config/constants.js';
+import { JS_TYPES, EMPTY_STRING } from '../config/constants.js';
 
 /**
  * normalize.js — Centralized normalization utilities
@@ -10,7 +10,7 @@ import { JS_TYPES } from '../config/constants.js';
  * @returns {string}
  */
 export function normalizeEmail(email) {
-  if (!email || typeof email !== JS_TYPES.STRING) return '';
+  if (!email || typeof email !== JS_TYPES.STRING) return EMPTY_STRING;
   return email.trim().toLowerCase();
 }
 
@@ -20,12 +20,12 @@ export function normalizeEmail(email) {
  * @returns {string}
  */
 export function normalizeSlug(slug) {
-  if (!slug || typeof slug !== JS_TYPES.STRING) return '';
+  if (!slug || typeof slug !== JS_TYPES.STRING) return EMPTY_STRING;
   return slug
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+    .replace(/(^-|-$)/g, EMPTY_STRING);
 }
 
 /**
@@ -34,7 +34,7 @@ export function normalizeSlug(slug) {
  * @returns {string}
  */
 export function normalizeName(name) {
-  if (!name || typeof name !== JS_TYPES.STRING) return '';
+  if (!name || typeof name !== JS_TYPES.STRING) return EMPTY_STRING;
   return name.trim().replace(/\s+/g, ' ');
 }
 

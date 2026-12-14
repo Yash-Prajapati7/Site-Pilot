@@ -1,3 +1,4 @@
+import { EMPTY_STRING } from '../constants/common.js';
 // Plans definition
 export const PLANS = {
   free: {
@@ -61,31 +62,31 @@ const store = {
       id: 'site-1', tenantId: 'tenant-1', name: 'Bella Cucina Restaurant', slug: 'main-site', status: 'published',
       domain: { subdomain: 'bella-cucina.tenantflow.app', custom: 'bellacucina.com', verified: true, ssl: true },
       createdAt: '2025-12-02T10:00:00Z', updatedAt: '2026-02-20T10:00:00Z', publishedAt: '2026-02-15T10:00:00Z',
-      settings: { favicon: '', language: 'en', seo: { title: 'Bella Cucina - Authentic Italian Restaurant', description: 'Experience authentic Italian cuisine in the heart of the city.' } },
+      settings: { favicon: EMPTY_STRING, language: 'en', seo: { title: 'Bella Cucina - Authentic Italian Restaurant', description: 'Experience authentic Italian cuisine in the heart of the city.' } },
     },
     {
       id: 'site-2', tenantId: 'tenant-1', name: 'Catering Services', slug: 'catering', status: 'draft',
       domain: { subdomain: 'bella-cucina-catering.tenantflow.app', custom: null, verified: false, ssl: false },
       createdAt: '2026-01-15T10:00:00Z', updatedAt: '2026-02-18T10:00:00Z', publishedAt: null,
-      settings: { favicon: '', language: 'en', seo: { title: 'Bella Cucina Catering', description: 'Professional catering services for all occasions.' } },
+      settings: { favicon: EMPTY_STRING, language: 'en', seo: { title: 'Bella Cucina Catering', description: 'Professional catering services for all occasions.' } },
     },
     {
       id: 'site-3', tenantId: 'tenant-2', name: 'TechStart Learning Platform', slug: 'learning', status: 'published',
       domain: { subdomain: 'techstart.tenantflow.app', custom: null, verified: false, ssl: false },
       createdAt: '2026-01-06T10:00:00Z', updatedAt: '2026-02-19T10:00:00Z', publishedAt: '2026-02-10T10:00:00Z',
-      settings: { favicon: '', language: 'en', seo: { title: 'TechStart Academy - Learn Tech Skills', description: 'Master technology skills with our expert-led courses.' } },
+      settings: { favicon: EMPTY_STRING, language: 'en', seo: { title: 'TechStart Academy - Learn Tech Skills', description: 'Master technology skills with our expert-led courses.' } },
     },
     {
       id: 'site-4', tenantId: 'tenant-3', name: 'GreenLeaf Portfolio', slug: 'portfolio', status: 'published',
       domain: { subdomain: 'greenleaf.tenantflow.app', custom: 'greenleafstudios.com', verified: true, ssl: true },
       createdAt: '2025-11-16T10:00:00Z', updatedAt: '2026-02-20T10:00:00Z', publishedAt: '2026-02-18T10:00:00Z',
-      settings: { favicon: '', language: 'en', seo: { title: 'GreenLeaf Studios - Creative Design Agency', description: 'Award-winning design studio creating beautiful digital experiences.' } },
+      settings: { favicon: EMPTY_STRING, language: 'en', seo: { title: 'GreenLeaf Studios - Creative Design Agency', description: 'Award-winning design studio creating beautiful digital experiences.' } },
     },
     {
       id: 'site-5', tenantId: 'tenant-3', name: 'GreenLeaf Blog', slug: 'blog', status: 'published',
       domain: { subdomain: 'greenleaf-blog.tenantflow.app', custom: null, verified: false, ssl: false },
       createdAt: '2026-01-20T10:00:00Z', updatedAt: '2026-02-19T10:00:00Z', publishedAt: '2026-02-12T10:00:00Z',
-      settings: { favicon: '', language: 'en', seo: { title: 'GreenLeaf Blog - Design Insights', description: 'Insights and tutorials from the GreenLeaf design team.' } },
+      settings: { favicon: EMPTY_STRING, language: 'en', seo: { title: 'GreenLeaf Blog - Design Insights', description: 'Insights and tutorials from the GreenLeaf design team.' } },
     },
   ],
 
@@ -93,7 +94,7 @@ const store = {
     {
       id: 'page-1', websiteId: 'site-1', title: 'Home', slug: '/', status: 'published', version: 3, components: [
         { id: 'comp-1', type: 'hero', props: { title: 'Authentic Italian Cuisine', subtitle: 'Experience the flavors of Italy in every bite', buttonText: 'View Menu', buttonLink: '/menu', backgroundStyle: 'gradient' } },
-        { id: 'comp-2', type: 'features', props: { title: 'Why Choose Us', items: [{ icon: '', title: 'Fresh Ingredients', desc: 'Locally sourced, daily fresh ingredients' }, { icon: '', title: 'Expert Chefs', desc: 'Trained in authentic Italian cooking' }, { icon: '', title: 'Award Winning', desc: 'Recognized for excellence in dining' }, { icon: '', title: 'Family Tradition', desc: 'Recipes passed down through generations' }] } },
+        { id: 'comp-2', type: 'features', props: { title: 'Why Choose Us', items: [{ icon: EMPTY_STRING, title: 'Fresh Ingredients', desc: 'Locally sourced, daily fresh ingredients' }, { icon: EMPTY_STRING, title: 'Expert Chefs', desc: 'Trained in authentic Italian cooking' }, { icon: EMPTY_STRING, title: 'Award Winning', desc: 'Recognized for excellence in dining' }, { icon: EMPTY_STRING, title: 'Family Tradition', desc: 'Recipes passed down through generations' }] } },
         { id: 'comp-3', type: 'gallery', props: { title: 'Our Dishes', images: ['pasta.jpg', 'pizza.jpg', 'dessert.jpg', 'wine.jpg', 'appetizer.jpg', 'salad.jpg'] } },
         { id: 'comp-4', type: 'testimonials', props: { title: 'What Our Guests Say', items: [{ name: 'John D.', text: 'Best Italian food outside of Italy!', rating: 5 }, { name: 'Maria S.', text: 'The ambiance and food are perfection.', rating: 5 }, { name: 'David L.', text: 'A must-visit for any food lover.', rating: 4 }] } },
         { id: 'comp-5', type: 'cta', props: { title: 'Ready to Dine?', subtitle: 'Reserve your table today', buttonText: 'Book Now', buttonLink: '/contact' } },
@@ -116,14 +117,14 @@ const store = {
       id: 'page-4', websiteId: 'site-3', title: 'Home', slug: '/', status: 'published', version: 2, components: [
         { id: 'comp-11', type: 'hero', props: { title: 'Learn Tech Skills That Matter', subtitle: 'Join thousands of students mastering technology', buttonText: 'Start Learning', buttonLink: '/courses', backgroundStyle: 'gradient' } },
         { id: 'comp-12', type: 'stats', props: { items: [{ value: '10K+', label: 'Students' }, { value: '200+', label: 'Courses' }, { value: '95%', label: 'Satisfaction' }, { value: '50+', label: 'Instructors' }] } },
-        { id: 'comp-13', type: 'features', props: { title: 'Why TechStart?', items: [{ icon: '', title: 'Hands-on Projects', desc: 'Learn by building real applications' }, { icon: '', title: 'Career Focused', desc: 'Skills that employers actually want' }, { icon: '', title: 'Community', desc: 'Join a supportive learning community' }] } },
+        { id: 'comp-13', type: 'features', props: { title: 'Why TechStart?', items: [{ icon: EMPTY_STRING, title: 'Hands-on Projects', desc: 'Learn by building real applications' }, { icon: EMPTY_STRING, title: 'Career Focused', desc: 'Skills that employers actually want' }, { icon: EMPTY_STRING, title: 'Community', desc: 'Join a supportive learning community' }] } },
       ], createdAt: '2026-01-06T10:00:00Z', updatedAt: '2026-02-10T10:00:00Z'
     },
     {
       id: 'page-5', websiteId: 'site-4', title: 'Home', slug: '/', status: 'published', version: 4, components: [
         { id: 'comp-14', type: 'hero', props: { title: 'Creative Design That Inspires', subtitle: 'We craft digital experiences that leave lasting impressions', buttonText: 'View Our Work', buttonLink: '/portfolio', backgroundStyle: 'gradient' } },
         { id: 'comp-15', type: 'gallery', props: { title: 'Featured Projects', images: ['project1.jpg', 'project2.jpg', 'project3.jpg', 'project4.jpg'] } },
-        { id: 'comp-16', type: 'team', props: { title: 'Meet Our Team', members: [{ name: 'James Wilson', role: 'Creative Director', avatar: '' }, { name: 'Emma Davis', role: 'Lead Designer', avatar: '' }, { name: 'Ryan Park', role: 'UX Specialist', avatar: '' }] } },
+        { id: 'comp-16', type: 'team', props: { title: 'Meet Our Team', members: [{ name: 'James Wilson', role: 'Creative Director', avatar: EMPTY_STRING }, { name: 'Emma Davis', role: 'Lead Designer', avatar: EMPTY_STRING }, { name: 'Ryan Park', role: 'UX Specialist', avatar: EMPTY_STRING }] } },
       ], createdAt: '2025-11-16T10:00:00Z', updatedAt: '2026-02-18T10:00:00Z'
     },
   ],

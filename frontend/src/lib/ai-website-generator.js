@@ -1,3 +1,4 @@
+import { EMPTY_STRING } from '../constants/common.js';
 // AI Website Generator — Generates complete, self-contained HTML websites
 // Simulates an LLM that produces production-quality websites from prompts
 
@@ -62,7 +63,7 @@ const COLOR_SCHEMES = {
 
 // Generate CSS Variable block based on active theme
 function getThemeCSS(theme, c) {
-    let vars = '';
+    let vars = EMPTY_STRING;
     
     if (theme === 'neobrutalist') {
         vars = `
@@ -311,7 +312,7 @@ const WEBSITE_TEMPLATES = {
                   <div class="flex justify-between items-center mb-6" style="border-bottom: 1px dashed ${c.textMuted}40; padding-bottom: 8px;">
                     <div><h4 style="font-size: 18px; font-weight: 600;">${item}</h4><span style="font-size: 13px; color: ${c.textMuted};">Locally sourced organic ingredients</span></div>
                     <div style="font-weight: 700; color: ${c.primary}; font-size: 20px;">₹${16 + i*4}</div>
-                  </div>`).join('')}
+                  </div>`).join(EMPTY_STRING)}
                 </div>
                 <div class="reveal delay-200">
                   <h3 class="text-primary mb-6" style="font-size: 24px; border-bottom: 1px solid ${c.primary}30; padding-bottom: 8px;">Main Courses</h3>
@@ -319,7 +320,7 @@ const WEBSITE_TEMPLATES = {
                   <div class="flex justify-between items-center mb-6" style="border-bottom: 1px dashed ${c.textMuted}40; padding-bottom: 8px;">
                     <div><h4 style="font-size: 18px; font-weight: 600;">${item}</h4><span style="font-size: 13px; color: ${c.textMuted};">Chef's special preparation</span></div>
                     <div style="font-weight: 700; color: ${c.primary}; font-size: 20px;">₹${32 + i*6}</div>
-                  </div>`).join('')}
+                  </div>`).join(EMPTY_STRING)}
                 </div>
               </div>
             </div>
@@ -391,7 +392,7 @@ const WEBSITE_TEMPLATES = {
               <div class="reveal delay-${i*100}">
                 <div style="font-size: 40px; font-weight: 800; color: ${c.text};">${s.n}</div>
                 <div style="color: ${c.textMuted}; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">${s.l}</div>
-              </div>`).join('')}
+              </div>`).join(EMPTY_STRING)}
             </div>
           </section>
 
@@ -406,7 +407,7 @@ const WEBSITE_TEMPLATES = {
                 <div class="icon-box"><i data-lucide="${f.i}"></i></div>
                 <h3 style="font-size: 20px; margin-bottom: 8px;">${f.t}</h3>
                 <p style="font-size: 15px;">${f.d}</p>
-              </div>`).join('')}
+              </div>`).join(EMPTY_STRING)}
             </div>
           </section>
         </main>
@@ -450,7 +451,7 @@ const WEBSITE_TEMPLATES = {
 
           <div style="background: ${c.primary}; color: ${c.bg}; padding: 24px 0; overflow: hidden; white-space: nowrap;">
             <div style="display: inline-block; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">
-              ${Array(10).fill(' BRAND IDENTITY • WEB DESIGN • MOTION GRAPHICS • APP DEVELOPMENT • ').join('')}
+              ${Array(10).fill(' BRAND IDENTITY • WEB DESIGN • MOTION GRAPHICS • APP DEVELOPMENT • ').join(EMPTY_STRING)}
             </div>
           </div>
 
@@ -464,7 +465,7 @@ const WEBSITE_TEMPLATES = {
                     <h3 style="font-size: 24px; margin-bottom: 8px;">Project 0${i}</h3>
                     <p style="color: ${c.primary}; font-weight: 600;">Digital Platform</p>
                   </div>
-                </div>`).join('')}
+                </div>`).join(EMPTY_STRING)}
               </div>
             </div>
           </section>
@@ -472,7 +473,7 @@ const WEBSITE_TEMPLATES = {
         <footer style="padding: 120px 0 60px;">
           <div class="container text-center">
             <h2 style="font-size: clamp(48px, 10vw, 100px); letter-spacing: -2px; margin-bottom: 40px; text-transform: uppercase;">Have an idea?</h2>
-            <a href="mailto:hello@${(name || 'studioform').replace(/\s/g, '').toLowerCase()}.com" class="btn btn-primary" style="font-size: 24px; padding: 20px 48px;">Let's Talk</a>
+            <a href="mailto:hello@${(name || 'studioform').replace(/\s/g, EMPTY_STRING).toLowerCase()}.com" class="btn btn-primary" style="font-size: 24px; padding: 20px 48px;">Let's Talk</a>
             <div class="footer-bottom flex justify-between">
               <div>© ${new Date().getFullYear()} ${name || 'Studio Form'}</div>
               <div class="flex gap-4"><a href="#">Ig</a><a href="#">Tw</a><a href="#">Li</a></div>
@@ -533,7 +534,7 @@ const WEBSITE_TEMPLATES = {
                     </div>
                     <div style="font-weight: 700;">₹${89 + i*30}</div>
                   </div>
-                </div>`).join('')}
+                </div>`).join(EMPTY_STRING)}
               </div>
             </div>
           </section>
@@ -593,7 +594,7 @@ const WEBSITE_TEMPLATES = {
               <div class="text-center reveal" style="min-width: 120px; cursor: pointer;">
                 <div class="icon-box mx-auto" style="border-radius: 50%; width: 64px; height: 64px; margin-bottom: 12px; background:var(--bg-card-theme); border:var(--border-card);"><i data-lucide="${cat.i}"></i></div>
                 <div style="font-weight: 600; font-size: 14px;">${cat.n}</div>
-              </div>`).join('')}
+              </div>`).join(EMPTY_STRING)}
             </div>
           </section>
 
@@ -612,7 +613,7 @@ const WEBSITE_TEMPLATES = {
                     <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">Add to Cart</button>
                   </div>
                 </div>
-              </div>`).join('')}
+              </div>`).join(EMPTY_STRING)}
             </div>
           </section>
         </main>
@@ -671,7 +672,7 @@ const WEBSITE_TEMPLATES = {
                 <div class="theme-card reveal delay-${(i%4)*100}" style="padding: 32px 16px;">
                   <div class="icon-box mx-auto"><i data-lucide="${s.i}"></i></div>
                   <h4 style="font-size: 18px;">${s.t}</h4>
-                </div>`).join('')}
+                </div>`).join(EMPTY_STRING)}
               </div>
             </div>
           </section>
@@ -752,7 +753,7 @@ const WEBSITE_TEMPLATES = {
                   <i data-lucide="${s.i}" style="width: 40px; height: 40px; color: ${c.primary}; margin: 0 auto 16px;"></i>
                   <h4 style="font-size: 20px; font-family: 'Playfair Display', serif; margin-bottom: 12px;">${s.t}</h4>
                   <p style="font-size: 15px;">${s.d}</p>
-                </div>`).join('')}
+                </div>`).join(EMPTY_STRING)}
               </div>
             </div>
           </section>
@@ -794,7 +795,7 @@ const WEBSITE_TEMPLATES = {
                 <div class="icon-box"><i data-lucide="${f.i}"></i></div>
                 <h3 style="font-size: 20px; margin-bottom: 12px;">${f.t}</h3>
                 <p style="color: ${c.textMuted};">${f.d}</p>
-              </div>`).join('')}
+              </div>`).join(EMPTY_STRING)}
             </div>
           </section>
 

@@ -54,3 +54,8 @@ export const CUSTOM_PALETTE_INITIAL_DIRECTIVE = `CRITICAL COLOR & DESIGN DIRECTI
 export const CUSTOM_PALETTE_EDIT_DIRECTIVE = `Ensure all modifications strictly preserve and surround these exact CSS custom properties.`;
 
 export const EDIT_DESIGN_SYSTEM_INSPIRATION_NOTE = `NOTE: Use the following guidelines ONLY for structural and stylistic reference. DO NOT override the established website copy, company name, or colors from PREVIOUS VERSION with template default names or personas.`;
+
+export const PAGE_COMPONENT_SPECIFICATIONS_HEADER = '# PAGE COMPONENT SPECIFICATIONS';
+
+export const PAGE_COMPONENT_SPECIFICATIONS_NOTE =
+  'Build each section EXACTLY as described. Ensure visual consistency — pick ONE cohesive color palette and font pairing for the entire page.';

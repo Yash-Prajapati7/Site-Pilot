@@ -2,6 +2,8 @@
 // Application-wide Constants & Enums
 // ══════════════════════════════════════════════════════════════════════════════
 
+export const EMPTY_STRING = '';
+
 // JavaScript Typeof Primitives
 export const JS_TYPES = Object.freeze({
   FUNCTION: 'function',
@@ -167,6 +169,45 @@ export const CLOUDINARY_CONSTANTS = Object.freeze({
   RESOURCE_TYPE_AUTO: 'auto',
   UPLOAD_PATH_DELIMITER: '/upload/',
   DELETE_ERROR_LOG: '[CLOUDINARY] [ERROR] Cloudinary delete error:',
+});
+
+// Prompt Builder Defaults & Section Ordering
+export const PROMPT_DEFAULTS = Object.freeze({
+  USER_PROMPT: 'Build a modern, complete, professional website.',
+  CHAT_ROLE_USER: 'user',
+  COMPANY_NAME: 'My Company',
+  NONE: '(none)',
+  NO_DESCRIPTION: 'No description',
+  NA: 'N/A',
+  NO_SERVICES: '  (No specific services defined)',
+  IMAGE_ALT: 'image',
+  NO_IMAGES: '  (No custom images uploaded; use picsum placeholders as defined in base requirements)',
+  PRIMARY_COLOR: '#8B5CF6',
+  SECONDARY_COLOR: '#6D28D9',
+  ACCENT_COLOR: '#06B6D4',
+  BG_COLOR: '#0D0D1A',
+  TEXT_COLOR: '#FFFFFF',
+  FONT_HEADING: 'Outfit',
+  FONT_BODY: 'Inter',
+});
+
+export const COMPONENT_SECTION_ORDER = Object.freeze([
+  'navbar',
+  'hero',
+  'features',
+  'footer',
+]);
+
+// Fallback Branding Object (when tenant has no Branding document)
+export const DEFAULT_BRANDING = Object.freeze({
+  companyName: PROMPT_DEFAULTS.COMPANY_NAME,
+  companyDescription: EMPTY_STRING,
+  primaryColor: '#6366f1',
+  secondaryColor: '#4f46e5',
+  backgroundColor: '#ffffff',
+  textColor: '#ffffff',
+  fontHeading: PROMPT_DEFAULTS.FONT_BODY,
+  fontBody: PROMPT_DEFAULTS.FONT_BODY,
 });
 
 // Granular RBAC Permissions

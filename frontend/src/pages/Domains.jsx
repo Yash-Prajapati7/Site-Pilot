@@ -2,15 +2,16 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchCurrentUser, fetchWebsites } from '../services/api';
 import { Lock, Globe, Globe2, ArrowRight } from 'lucide-react';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function DomainsPage() {
     const [user, setUser] = useState(null);
     const [websites, setWebsites] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showAdd, setShowAdd] = useState(false);
-    const [newDomain, setNewDomain] = useState('');
+    const [newDomain, setNewDomain] = useState(EMPTY_STRING);
     const [verifying, setVerifying] = useState(null);
-    const [selectedSite, setSelectedSite] = useState('');
+    const [selectedSite, setSelectedSite] = useState(EMPTY_STRING);
 
     useEffect(() => {
         async function init() {

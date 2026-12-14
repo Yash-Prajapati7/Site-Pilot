@@ -1,6 +1,6 @@
 import { generateText } from 'ai';
 import { buildSystemPrompt } from './promptBuilder.js';
-import { JS_TYPES, AI_CONFIG } from '../config/constants.js';
+import { JS_TYPES, AI_CONFIG, EMPTY_STRING } from '../config/constants.js';
 
 /**
  * Call the Vercel AI SDK with configured AI model at configured reasoning level.
@@ -11,8 +11,8 @@ import { JS_TYPES, AI_CONFIG } from '../config/constants.js';
  * @param {string} [previousHtml] - Previous version HTML (if editing)
  * @returns {Promise<string>} Generated raw HTML
  */
-export async function generateWithAISDK(promptInput, branding = {}, previousHtml = '') {
-  let promptToModel = '';
+export async function generateWithAISDK(promptInput, branding = {}, previousHtml = EMPTY_STRING) {
+  let promptToModel = EMPTY_STRING;
 
   if (typeof promptInput === JS_TYPES.OBJECT && promptInput !== null) {
     promptToModel = buildSystemPrompt(promptInput);
@@ -49,10 +49,10 @@ export async function generateWithAISDK(promptInput, branding = {}, previousHtml
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log(`[AI_SDK] Model response received in ${elapsed}s`);
 
-    let html = result.text || '';
+    let html = result.text || EMPTY_STRING;
 
     // Strip markdown code fences if output is wrapped
-    html = html.replace(/^```html?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
+    html = html.replace(/^```html?\s*\n?/i, EMPTY_STRING).replace(/\n?```\s*$/i, EMPTY_STRING).trim();
 
     return html;
   } catch (err) {
@@ -65,7 +65,7 @@ export async function generateWithAISDK(promptInput, branding = {}, previousHtml
 /**
  * @deprecated Use generateWithAISDK instead.
  */
-export async function generateWithGemini(userPrompt, branding, previousHtml = '') {
+export async function generateWithGemini(userPrompt, branding, previousHtml = EMPTY_STRING) {
   console.warn('[DEPRECATED] generateWithGemini is deprecated. Forwarding to generateWithAISDK.');
   return generateWithAISDK(userPrompt, branding, previousHtml);
 }

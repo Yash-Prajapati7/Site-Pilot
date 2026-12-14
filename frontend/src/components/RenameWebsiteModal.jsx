@@ -1,26 +1,27 @@
 import { useState, useEffect, useRef } from 'react';
 import { modifyWebsite } from '../services/api';
 import toast from 'react-hot-toast';
+import { EMPTY_STRING } from '../constants/common.js';
 
 function slugify(text) {
-    if (!text) return '';
+    if (!text) return EMPTY_STRING;
     return text
         .trim()
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
+        .replace(/(^-|-$)/g, EMPTY_STRING);
 }
 
 export default function RenameWebsiteModal({ isOpen, website, onClose, onSuccess }) {
-    const [name, setName] = useState('');
+    const [name, setName] = useState(EMPTY_STRING);
     const [saving, setSaving] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(EMPTY_STRING);
     const inputRef = useRef(null);
 
     useEffect(() => {
         if (isOpen && website) {
-            setName(website.name || '');
-            setError('');
+            setName(website.name || EMPTY_STRING);
+            setError(EMPTY_STRING);
             setTimeout(() => inputRef.current?.focus(), 50);
         }
     }, [isOpen, website]);
@@ -53,7 +54,7 @@ export default function RenameWebsiteModal({ isOpen, website, onClose, onSuccess
         }
 
         setSaving(true);
-        setError('');
+        setError(EMPTY_STRING);
 
         try {
             const result = await modifyWebsite(website.id, { name: trimmed });
@@ -154,7 +155,7 @@ export default function RenameWebsiteModal({ isOpen, website, onClose, onSuccess
                             value={name}
                             onChange={e => {
                                 setName(e.target.value);
-                                if (error) setError('');
+                                if (error) setError(EMPTY_STRING);
                             }}
                             placeholder="Enter new website name"
                             required

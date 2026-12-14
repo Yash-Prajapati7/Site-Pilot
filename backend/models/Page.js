@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ALL_CONTENT_STATUSES, CONTENT_STATUS } from '../config/constants.js';
+import { ALL_CONTENT_STATUSES, CONTENT_STATUS, EMPTY_STRING } from '../config/constants.js';
 
 const pageSchema = new mongoose.Schema({
     title: { type: String, required: true, trim: true },
@@ -7,7 +7,7 @@ const pageSchema = new mongoose.Schema({
     website: { type: mongoose.Schema.Types.ObjectId, ref: 'Website', required: true },
     tenant: { type: mongoose.Schema.Types.ObjectId, ref: 'Tenant', required: true },
     components: [{ type: mongoose.Schema.Types.Mixed }],
-    generatedHTML: { type: String, default: '' },
+    generatedHTML: { type: String, default: EMPTY_STRING },
     status: { type: String, enum: ALL_CONTENT_STATUSES, default: CONTENT_STATUS.DRAFT },
     version: { type: Number, default: 1 },
     versions: [{

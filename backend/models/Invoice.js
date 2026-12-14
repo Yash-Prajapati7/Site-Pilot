@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ALL_INVOICE_STATUSES, INVOICE_STATUS, PAYMENT_METHOD_TYPE } from '../config/constants.js';
+import { ALL_INVOICE_STATUSES, INVOICE_STATUS, PAYMENT_METHOD_TYPE, EMPTY_STRING } from '../config/constants.js';
 
 const invoiceSchema = new mongoose.Schema({
     tenant: { type: mongoose.Schema.Types.ObjectId, ref: 'Tenant', required: true },
@@ -16,7 +16,7 @@ const invoiceSchema = new mongoose.Schema({
         last4: String,
         brand: String,
     },
-    description: { type: String, default: '' },
+    description: { type: String, default: EMPTY_STRING },
 }, { timestamps: true });
 
 invoiceSchema.index({ tenant: 1, createdAt: -1 });

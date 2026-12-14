@@ -1,15 +1,16 @@
 import Groq from 'groq-sdk';
 import dotenv from 'dotenv';
 import { AGENT_SCHEMA_SYSTEM_PROMPT } from '../prompts/agentSchema.prompt.js';
+import { EMPTY_STRING } from '../config/constants.js';
 dotenv.config();
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function analyzeAndGenerateBackendSchema(html, businessType = 'general') {
     const startTime = Date.now();
-    console.log(`\n[GROQ_SCHEMA_AGENT] [Stage 1] Starting HTML analysis for dynamic endpoints (${(html || '').length} chars, type: ${businessType})...`);
+    console.log(`\n[GROQ_SCHEMA_AGENT] [Stage 1] Starting HTML analysis for dynamic endpoints (${(html || EMPTY_STRING).length} chars, type: ${businessType})...`);
 
-    const htmlSnippet = (html || '').substring(0, 8000);
+    const htmlSnippet = (html || EMPTY_STRING).substring(0, 8000);
     const messages = [
         { role: 'system', content: AGENT_SCHEMA_SYSTEM_PROMPT },
         { role: 'user', content: `Business type: ${businessType}\n\nHTML to analyze:\n${htmlSnippet}` },
@@ -42,8 +43,8 @@ export async function analyzeAndGenerateBackendSchema(html, businessType = 'gene
         const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
         console.log(`[GROQ_SCHEMA_AGENT] [Stage 3] Received Groq response in ${elapsed}s. Parsing JSON schema...`);
 
-        let text = result.choices[0]?.message?.content?.trim() || '';
-        text = text.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?\s*```\s*$/i, '').trim();
+        let text = result.choices[0]?.message?.content?.trim() || EMPTY_STRING;
+        text = text.replace(/^```(?:json)?\s*\n?/i, EMPTY_STRING).replace(/\n?\s*```\s*$/i, EMPTY_STRING).trim();
         const parsed = JSON.parse(text);
 
         const epCount = parsed.endpoints?.length || 0;

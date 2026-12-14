@@ -3,19 +3,20 @@ import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import { Zap, ArrowRight, Shield } from 'lucide-react';
+import { EMPTY_STRING } from '../constants/common.js';
 
 export default function LoginPage() {
     const navigate = useNavigate();
     const { login } = useAuth();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
+    const [email, setEmail] = useState(EMPTY_STRING);
+    const [password, setPassword] = useState(EMPTY_STRING);
+    const [error, setError] = useState(EMPTY_STRING);
     const [loading, setLoading] = useState(false);
 
     async function handleLogin(e) {
         e.preventDefault();
         setLoading(true);
-        setError('');
+        setError(EMPTY_STRING);
         try {
             const result = await loginUser(email, password);
             if (result.ok) {

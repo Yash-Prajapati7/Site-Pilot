@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Rocket, Plus } from 'lucide-react';
 import { formatINR } from '../lib/currency';
 import { PLAN_DEFINITIONS, getPlanById } from '../lib/plans';
+import { EMPTY_STRING } from '../constants/common.js';
 
 const PLAN_DATA = PLAN_DEFINITIONS.map((plan) => ({
     id: plan.id,
@@ -21,13 +22,13 @@ export default function RegisterPage() {
     const initialPlan = getPlanById(searchParams.get('plan')).id;
     const [step, setStep] = useState(1);
     const [plan, setPlan] = useState(initialPlan);
-    const [form, setForm] = useState({ orgName: '', slug: '', name: '', email: '', password: '' });
+    const [form, setForm] = useState({ orgName: EMPTY_STRING, slug: EMPTY_STRING, name: EMPTY_STRING, email: EMPTY_STRING, password: EMPTY_STRING });
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(EMPTY_STRING);
 
     async function handleRegister(e) {
         e.preventDefault();
-        setLoading(true); setError('');
+        setLoading(true); setError(EMPTY_STRING);
         try {
             const result = await registerTenant({
                 tenantName: form.orgName,

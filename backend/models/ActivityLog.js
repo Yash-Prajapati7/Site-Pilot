@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ALL_ENTITY_TYPES } from '../config/constants.js';
+import { ALL_ENTITY_TYPES, EMPTY_STRING } from '../config/constants.js';
 
 const activityLogSchema = new mongoose.Schema({
     user: {
@@ -12,7 +12,7 @@ const activityLogSchema = new mongoose.Schema({
     entityType: { type: String, enum: ALL_ENTITY_TYPES, required: true },
     entityId: { type: mongoose.Schema.Types.ObjectId },
     details: { type: mongoose.Schema.Types.Mixed, default: {} },
-    ipAddress: { type: String, default: '' },
+    ipAddress: { type: String, default: EMPTY_STRING },
     location: {
         country: String,
         city: String,

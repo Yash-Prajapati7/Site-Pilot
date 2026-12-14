@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { fetchCurrentUser, fetchWebsites, createWebsite, removeWebsiteById } from '../services/api';
 import { Globe, FileText, Globe2, Trash2, Pencil } from 'lucide-react';
 import RenameWebsiteModal from '../components/RenameWebsiteModal';
+import { EMPTY_STRING } from '../constants/common.js';
 
 function formatLimit(limit) {
     return limit === -1 ? 'Unlimited' : String(limit);
@@ -19,10 +20,10 @@ export default function WebsitesPage() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [showCreate, setShowCreate] = useState(false);
-    const [newSite, setNewSite] = useState({ name: '', slug: '' });
+    const [newSite, setNewSite] = useState({ name: EMPTY_STRING, slug: EMPTY_STRING });
     const [renamingSite, setRenamingSite] = useState(null);
     const [creating, setCreating] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(EMPTY_STRING);
     const canManageWebsites = ['admin', 'owner'].includes(user?.role);
     const canEditWebsite = ['admin', 'owner', 'editor'].includes(user?.role);
     const websiteLimit = user?.tenant?.limits?.websites ?? 1;
@@ -45,9 +46,9 @@ export default function WebsitesPage() {
 
     async function handleCreateWebsite(e) {
         e.preventDefault();
-        setCreating(true); setError('');
+        setCreating(true); setError(EMPTY_STRING);
         const result = await createWebsite(newSite);
-        if (result.ok) { setShowCreate(false); setNewSite({ name: '', slug: '' }); loadData(); }
+        if (result.ok) { setShowCreate(false); setNewSite({ name: EMPTY_STRING, slug: EMPTY_STRING }); loadData(); }
         else { setError(result.error || 'Failed to create'); }
         setCreating(false);
     }

@@ -8,14 +8,14 @@ import Branding from '../models/Branding.js';
 import ActivityLog from '../models/ActivityLog.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
-import { ENTITY_TYPE, ACTIVITY_ACTION, GENERATION_MODE, AI_CONFIG, CONTENT_STATUS } from '../config/constants.js';
+import { ENTITY_TYPE, ACTIVITY_ACTION, GENERATION_MODE, AI_CONFIG, CONTENT_STATUS, EMPTY_STRING, PROMPT_DEFAULTS, DEFAULT_BRANDING } from '../config/constants.js';
 
 const router = express.Router();
 
 function cleanGeneratedHTML(text) {
     return text.toString()
-        .replace(/^```html\n?/i, '')
-        .replace(/\n?```$/i, '')
+        .replace(/^```html\n?/i, EMPTY_STRING)
+        .replace(/\n?```$/i, EMPTY_STRING)
         .trim();
 }
 
@@ -35,15 +35,15 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
         console.log(`[AI_ROUTE] Tenant ID   : ${req.tenantId}`);
         console.log(`[AI_ROUTE] Website ID  : ${websiteId || '(new website)'}`);
         console.log(`[AI_ROUTE] Template ID : ${templateId || '(none)'}`);
-        console.log(`[AI_ROUTE] Prompt      : "${prompt.substring(0, 120)}${prompt.length > 120 ? '...' : ''}"`);
+        console.log(`[AI_ROUTE] Prompt      : "${prompt.substring(0, 120)}${prompt.length > 120 ? '...' : EMPTY_STRING}"`);
         console.log(`[AI_ROUTE] Context     : ${previousHtml ? 'Editing existing HTML' : 'New generation'}`);
         console.log(`------------------------------------------------------`);
 
-        let existingHTML = previousHtml || '';
+        let existingHTML = previousHtml || EMPTY_STRING;
         let website = null;
         if (websiteId) {
             website = await Website.findOne({ _id: websiteId, tenant: req.tenantId });
-            if (website && !existingHTML) existingHTML = website.generatedHTML || '';
+            if (website && !existingHTML) existingHTML = website.generatedHTML || EMPTY_STRING;
         }
 
         // Build chronological conversation history (up to last 6 turns)
@@ -55,7 +55,7 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
                 conversationHistory = website.promptHistory.map(p => p.prompt).filter(Boolean);
             } else if (Array.isArray(website.chatHistory) && website.chatHistory.length > 0) {
                 conversationHistory = website.chatHistory
-                    .filter(c => c.role === 'user')
+                    .filter(c => c.role === PROMPT_DEFAULTS.CHAT_ROLE_USER)
                     .map(c => c.content)
                     .filter(Boolean);
             }
@@ -65,14 +65,9 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
 
         const dbBranding = await Branding.findOne({ tenantId: req.tenantId });
         const branding = dbBranding ? dbBranding.toObject() : {
-            companyName: website?.name || 'My Company',
-            companyDescription: website?.description || '',
-            primaryColor: '#6366f1',
-            secondaryColor: '#4f46e5',
-            backgroundColor: '#ffffff',
-            textColor: '#ffffff',
-            fontHeading: 'Inter',
-            fontBody: 'Inter'
+            ...DEFAULT_BRANDING,
+            companyName: website?.name || DEFAULT_BRANDING.companyName,
+            companyDescription: website?.description || DEFAULT_BRANDING.companyDescription,
         };
 
         if (website?.name && !branding.companyName) branding.companyName = website.name;
@@ -87,8 +82,8 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
             branding,
             previousHtml: existingHTML,
             conversationHistory,
-            websiteName: website?.name || branding.companyName || '',
-            businessType: website?.businessType || '',
+            websiteName: website?.name || branding.companyName || EMPTY_STRING,
+            businessType: website?.businessType || EMPTY_STRING,
         });
         const fullHTML = cleanGeneratedHTML(rawHTML);
 
@@ -158,7 +153,7 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
             }
 
             website.chatHistory.push(
-                { role: 'user', content: prompt, ts: Date.now() },
+                { role: PROMPT_DEFAULTS.CHAT_ROLE_USER, content: prompt, ts: Date.now() },
                 { role: 'ai', content: `Website generated! (v${versionNumber})`, ts: Date.now() }
             );
 

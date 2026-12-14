@@ -1,12 +1,12 @@
 import mongoose from 'mongoose';
 import { getPlanLimits, PLAN_IDS } from '../config/plans.js';
-import { ALL_TENANT_STATUSES, TENANT_STATUS, DEFAULT_PLAN } from '../config/constants.js';
+import { ALL_TENANT_STATUSES, TENANT_STATUS, DEFAULT_PLAN, EMPTY_STRING } from '../config/constants.js';
 
 const TenantSchema = new mongoose.Schema(
   {
     name:        { type: String, required: true, trim: true },
     slug:        { type: String, required: true, unique: true, lowercase: true, trim: true },
-    description: { type: String, default: '' },
+    description: { type: String, default: EMPTY_STRING },
     logo:        { type: String, default: null },
     plan:        { type: String, enum: PLAN_IDS, default: DEFAULT_PLAN },
     owner:       { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
@@ -20,7 +20,7 @@ const TenantSchema = new mongoose.Schema(
       accentColor: { type: String, default: '#f59e0b' },
       headingFont: { type: String, default: 'Outfit' },
       bodyFont: { type: String, default: 'Inter' },
-      logo: { type: String, default: '' },
+      logo: { type: String, default: EMPTY_STRING },
     },
     domains: [{
       domain: String,
