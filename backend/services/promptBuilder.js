@@ -17,7 +17,9 @@ import {
   GENERATION_MODE,
   JS_TYPES,
   PROMPT_DEFAULTS,
-  COMPONENT_SECTION_ORDER, EMPTY_STRING,
+  COMPONENT_SECTION_ORDER,
+  EMPTY_STRING,
+  MAX_CONVERSATION_TURNS,
 } from '../config/constants.js';
 
 /**
@@ -61,7 +63,7 @@ export function buildSystemPrompt({
       .filter(Boolean)
     : [];
 
-  const recentPastTurns = pastTurns.slice(-6);
+  const recentPastTurns = pastTurns.slice(-MAX_CONVERSATION_TURNS);
   // If the last item in history is identical to the current userPrompt, remove it from past turns
   if (recentPastTurns.length > 0 && recentPastTurns[recentPastTurns.length - 1] === userPrompt) {
     recentPastTurns.pop();

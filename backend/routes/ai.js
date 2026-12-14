@@ -8,7 +8,7 @@ import Branding from '../models/Branding.js';
 import ActivityLog from '../models/ActivityLog.js';
 import { auth } from '../middleware/auth.js';
 import { requirePermission } from '../middleware/rbac.js';
-import { ENTITY_TYPE, ACTIVITY_ACTION, GENERATION_MODE, AI_CONFIG, CONTENT_STATUS, EMPTY_STRING, PROMPT_DEFAULTS, DEFAULT_BRANDING } from '../config/constants.js';
+import { ENTITY_TYPE, ACTIVITY_ACTION, GENERATION_MODE, AI_CONFIG, CONTENT_STATUS, EMPTY_STRING, PROMPT_DEFAULTS, DEFAULT_BRANDING, MAX_CONVERSATION_TURNS } from '../config/constants.js';
 
 const router = express.Router();
 
@@ -46,7 +46,7 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
             if (website && !existingHTML) existingHTML = website.generatedHTML || EMPTY_STRING;
         }
 
-        // Build chronological conversation history (up to last 6 turns)
+        // Build chronological conversation history (up to last MAX_CONVERSATION_TURNS turns)
         let conversationHistory = [];
         if (Array.isArray(chatHistory) && chatHistory.length > 0) {
             conversationHistory = chatHistory;
@@ -60,6 +60,7 @@ router.post('/generate', auth, requirePermission('ai.generate'), async (req, res
                     .filter(Boolean);
             }
         }
+        conversationHistory = conversationHistory.slice(-MAX_CONVERSATION_TURNS);
 
         const effectiveTemplateId = templateId || website?.templateId || null;
 

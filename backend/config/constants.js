@@ -210,6 +210,14 @@ export const DEFAULT_BRANDING = Object.freeze({
   fontBody: PROMPT_DEFAULTS.FONT_BODY,
 });
 
+export const MAX_CONVERSATION_TURNS = 6;
+export const USER_PROMPT='userPrompt';
+
+export const VERSION_STATUS = Object.freeze({
+  ACTIVE: 'active',
+  INACTIVE: 'inactive',
+});
+
 // Granular RBAC Permissions
 export const PERMISSIONS = Object.freeze({
   'website.create': [ROLES.OWNER, ROLES.ADMIN],

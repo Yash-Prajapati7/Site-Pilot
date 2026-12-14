@@ -4,7 +4,7 @@ import Branding from '../models/Branding.js';
 import VersionHistory from '../models/VersionHistory.js';
 import { verifyToken, checkTenantAccess, requireEditor } from '../middleware/auth.js';
 import { generateWithAISDK } from '../services/ai.js';
-import { ADMIN_ROLES, ROLES, EMPTY_STRING, PROMPT_DEFAULTS } from '../config/constants.js';
+import { ADMIN_ROLES, ROLES, EMPTY_STRING, PROMPT_DEFAULTS, GENERATION_MODE, VERSION_HISTORY_FIELDS, MAX_CONVERSATION_TURNS, USER_PROMPT, VERSION_STATUS } from '../config/constants.js';
 
 const router = Router();
 
@@ -130,7 +130,7 @@ router.delete('/:tenantId/:projectId', verifyToken, checkTenantAccess, async (re
 // ══════════════════════════════════════════════════════════════════════════════
 router.post('/:tenantId/:projectId/generate', verifyToken, checkTenantAccess, requireEditor, async (req, res) => {
   try {
-    const { prompt, previousHtml } = req.body;
+    const { prompt, previousHtml, templateId, mode, selections } = req.body;
     if (!prompt) return res.status(400).json({ error: 'Prompt is required.' });
 
     const project = await Project.findOne({
@@ -164,9 +164,30 @@ router.post('/:tenantId/:projectId/generate', verifyToken, checkTenantAccess, re
       });
     }
 
-    // Call AI SDK with meta/muse-spark-1.2-contributor, passing previous version for styling consistency
+    // Load recent version prompts for multi-turn edit context (up to last 6 turns)
+    const priorVersions = await VersionHistory.find({ projectId: project._id })
+      .sort({ versionNumber: -1 })
+      .limit(MAX_CONVERSATION_TURNS)
+      .select(USER_PROMPT)
+      .lean();
+    const conversationHistory = priorVersions
+      .reverse()
+      .map((v) => v.userPrompt)
+      .filter(Boolean);
+
+    // Call AI SDK using the structured options contract
     console.log(`[PROJECTS_ROUTE] Calling AI SDK for project "${project.name}"...`);
-    const htmlCode = await generateWithAISDK(prompt, branding, previousHtml);
+    const htmlCode = await generateWithAISDK({
+      prompt,
+      templateId: templateId || null,
+      mode: mode || GENERATION_MODE.PREBUILT,
+      selections,
+      branding: branding.toObject(),
+      previousHtml: previousHtml || EMPTY_STRING,
+      conversationHistory,
+      websiteName: project.name || branding.companyName || EMPTY_STRING,
+      businessType: EMPTY_STRING,
+    });
 
     // Calculate version number
     const versionCount = await VersionHistory.countDocuments({ projectId: project._id });
@@ -180,8 +201,8 @@ router.post('/:tenantId/:projectId/generate', verifyToken, checkTenantAccess, re
       secondaryColor: branding.secondaryColor,
       accentColor:    branding.accentColor,
       // Prefer new field names if present
-      bgColor:         branding.bgColor || branding.backgroundColor,
-      textColor:       branding.textColor || '#ffffff',
+      bgColor:        branding.bgColor || branding.backgroundColor,
+      textColor:      branding.textColor || '#ffffff',
       fontHeading:    branding.fontHeading,
       fontBody:       branding.fontBody,
       services:       branding.services.map((s) => ({ name: s.name, description: s.description, price: s.price })),
@@ -189,7 +210,10 @@ router.post('/:tenantId/:projectId/generate', verifyToken, checkTenantAccess, re
     };
 
     // Deactivate previous versions
-    await VersionHistory.updateMany({ projectId: project._id }, { status: 'inactive' });
+    await VersionHistory.updateMany(
+      { projectId: project._id, status: VERSION_STATUS.ACTIVE },
+      { status: VERSION_STATUS.INACTIVE }
+    );
 
     // Save new active version
     const version = await VersionHistory.create({
@@ -200,7 +224,7 @@ router.post('/:tenantId/:projectId/generate', verifyToken, checkTenantAccess, re
       userPrompt:  prompt,
       htmlCode,
       brandingSnapshot,
-      status:      'active',
+      status:      VERSION_STATUS.ACTIVE,
     });
 
     // Update project's active version
@@ -270,9 +294,12 @@ router.put(
 
       if (!version) return res.status(404).json({ error: 'Version not found.' });
 
-      // Deactivate all → activate target
-      await VersionHistory.updateMany({ projectId: project._id }, { status: 'inactive' });
-      version.status = 'active';
+      // Deactivate previous active version(s) → activate target
+      await VersionHistory.updateMany(
+        { projectId: project._id, _id: { $ne: version._id }, status: VERSION_STATUS.ACTIVE },
+        { status: VERSION_STATUS.INACTIVE }
+      );
+      version.status = VERSION_STATUS.ACTIVE;
       await version.save();
 
       project.activeVersionId = version._id;
