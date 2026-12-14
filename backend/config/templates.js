@@ -902,23 +902,7 @@ export const COMPONENT_LIBRARY = {
 
 // ── Payload Compiler ──────────────────────────────────────────────────────────
 
-export const BASE_REQUIREMENTS = `╔══════════════════════════════════════════════════════════╗
-║           OUTPUT FORMAT — MANDATORY REQUIREMENTS          ║
-╚══════════════════════════════════════════════════════════╝
-
-1.  Output ONLY a single, complete HTML file
-2.  Begin with <!DOCTYPE html> — absolutely nothing before it
-3.  ALL CSS inside ONE <style> tag in <head>
-4.  ALL JavaScript inside ONE <script> tag before </body>
-5.  NO external CSS files or frameworks (no Bootstrap, no Tailwind, no CDN stylesheets)
-6.  Google Fonts: use @import inside the <style> tag ONLY
-7.  Lucide icons: load via <script src="https://unpkg.com/lucide@latest"></script>, call lucide.createIcons() at end of your <script>
-8.  All images: https://picsum.photos/{width}/{height}?random={n} (increment n for each image)
-9.  Fully responsive: include @media (max-width: 768px) breakpoint CSS
-10. Include JavaScript for: smooth scroll, mobile menu toggle, scroll-reveal animations via IntersectionObserver
-11. Valid HTML5 meta tags: charset, viewport, title, meta description
-12. Write REAL content — no "Lorem ipsum". Invent a realistic company name, taglines, and copy.
-13. The page must look complete, polished, and production-ready`.trim();
+export { BASE_REQUIREMENTS } from '../prompts/websiteGeneration.prompt.js';
 
 /**
  * Compiles a user's template selection + prompt into a structured Gemini API payload.

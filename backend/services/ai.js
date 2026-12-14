@@ -47,7 +47,7 @@ export async function generateWithAISDK(promptInput, branding = {}, previousHtml
     });
 
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`[AI_SDK] Model response received in ${elapsed}s (${(result.text || '').length} chars).`);
+    console.log(`[AI_SDK] Model response received in ${elapsed}s`);
 
     let html = result.text || '';
 

@@ -1,9 +1,16 @@
 import {
-  BASE_REQUIREMENTS,
   PREBUILT_TEMPLATES,
   COMPONENT_LIBRARY,
   getTemplateById,
 } from '../config/templates.js';
+import {
+  BASE_REQUIREMENTS,
+  EDIT_MODE_DIRECTIVES,
+  EDIT_MODE_COLOR_PRESERVATION_DIRECTIVE,
+  CUSTOM_PALETTE_INITIAL_DIRECTIVE,
+  CUSTOM_PALETTE_EDIT_DIRECTIVE,
+  EDIT_DESIGN_SYSTEM_INSPIRATION_NOTE,
+} from '../prompts/websiteGeneration.prompt.js';
 import { GENERATION_MODE, JS_TYPES } from '../config/constants.js';
 
 /**
@@ -91,11 +98,9 @@ ${turnsText}
       colorBlock = `
 # MANDATORY CUSTOM CSS COLOR PALETTE (:root)
 ${branding.userProvidedColorPallete.trim()}
-Ensure all modifications strictly preserve and surround these exact CSS custom properties.`;
+${CUSTOM_PALETTE_EDIT_DIRECTIVE}`;
     } else {
-      colorBlock = `
-# COLOR THEME DIRECTIVE (INCREMENTAL EDIT MODE)
-CRITICAL: PRESERVE the exact color palette, custom CSS variables (:root tokens), surface/canvas lightness, and button colors from the PREVIOUS VERSION. Do NOT inject new conflicting brand colors or flip between dark and light modes unless explicitly requested in the latest instruction.`;
+      colorBlock = EDIT_MODE_COLOR_PRESERVATION_DIRECTIVE;
     }
   } else {
     // Initial generation from scratch
@@ -105,9 +110,7 @@ CRITICAL: PRESERVE the exact color palette, custom CSS variables (:root tokens),
 The user has specified the following exact CSS color palette:
 ${branding.userProvidedColorPallete.trim()}
 
-CRITICAL COLOR & DESIGN DIRECTIVES:
-1. Define these EXACT custom properties inside the :root selector in the <style> tag.
-2. The entire website's visual aesthetic, backgrounds, hero gradients, buttons, cards, borders, accents, and navigation MUST strictly surround and use these exact CSS custom properties.`;
+${CUSTOM_PALETTE_INITIAL_DIRECTIVE}`;
     } else if (branding.primaryColor || branding.bgColor) {
       colorBlock = `
 # BRAND COLOR SCHEME & THEME (from Tenant Schema)
@@ -128,31 +131,7 @@ Harmonize these brand colors within the chosen design system rules.`;
   let previousVersionContext = '';
 
   if (isEditMode) {
-    const effectiveSiteName = websiteName || branding.companyName || 'the existing brand';
-    editModeDirectives = `
-# INCREMENTAL EDIT MODE — STRICT PRESERVATION RULES
-You are performing an INCREMENTAL EDIT on the previous version HTML. You are NOT generating a new website from scratch.
-
-CRITICAL INSTRUCTIONS:
-1. ONLY EDIT THE PREVIOUS VERSION HTML WITH THE LATEST INSTRUCTION:
-   - Use the code in PREVIOUS VERSION as your canonical base.
-   - Modify ONLY what is requested by the latest instruction ("${userPrompt}").
-   - Leave all other sections, functional code, and layout intact.
-
-2. PRESERVE THE ESTABLISHED BRAND & DOMAIN IDENTITY:
-   - The brand/site is for "${effectiveSiteName}"${businessType ? ` (${businessType})` : ''}.
-   - OVERRIDE OF BASE REQUIREMENT #12: DO NOT invent a new company name, brand persona, or product niche.
-   - DO NOT replace existing headlines, body copy, or feature texts unless explicitly requested.
-
-3. PRESERVE THE ESTABLISHED COLOR PALETTE & VISUAL THEME:
-   - Maintain the exact color scheme, CSS variables (:root tokens), background lightness/darkness, and button styles defined in the PREVIOUS VERSION.
-   - If the previous version is a light theme (e.g. white/light canvas, bluish/purple accents), KEEP IT LIGHT with those exact accent colors.
-   - DO NOT flip to dark mode, near-black ink, or change button colors unless explicitly requested.
-
-4. PRESERVE JAVASCRIPT & ASSETS:
-   - Retain all existing Lucide icons, mobile navigation JavaScript, scroll observers, and CSS animations.
-   - Output ONLY the single, complete, updated HTML file starting with <!DOCTYPE html>.
-`;
+    editModeDirectives = EDIT_MODE_DIRECTIVES;
 
     previousVersionContext = `
 # PREVIOUS VERSION (EXACT HTML TO MODIFY)
@@ -166,9 +145,10 @@ Apply the user's latest instruction directly to the HTML above while strictly pr
   // 5. Brand Identity Block
   const effectiveCompanyName = websiteName || branding.companyName || 'My Company';
   const effectiveCompanyDesc = branding.companyDescription || '';
+  const businessTypeLine = businessType ? `\nBusiness Type       : ${businessType}` : '';
   const brandAssetsBlock = `
 # BRAND ASSETS & CONTENT
-Company Name        : ${effectiveCompanyName}
+Company Name        : ${effectiveCompanyName}${businessTypeLine}
 Company Description : ${effectiveCompanyDesc}
 Logo URL            : ${branding.logo || '(none)'}
 Favicon URL         : ${branding.favicon || '(none)'}
@@ -212,7 +192,7 @@ ${colorBlock}
     if (isEditMode) {
       designSystemBlock = [
         `# DESIGN SYSTEM INSPIRATION: ${template.name.toUpperCase()} — ${template.subtitle.toUpperCase()}`,
-        `NOTE: Use the following guidelines ONLY for structural and stylistic reference. DO NOT override the established website copy, company name, or colors from PREVIOUS VERSION with template default names or personas.`,
+        EDIT_DESIGN_SYSTEM_INSPIRATION_NOTE,
         '',
         templateInstructions,
       ].join('\n');

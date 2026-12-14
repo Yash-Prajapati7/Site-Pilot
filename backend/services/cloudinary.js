@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
+import { CLOUDINARY_CONSTANTS } from '../config/constants.js';
 
 // Configuration is auto-loaded from env vars by the server entry point,
 // but we explicitly call config here so this module is self-contained.
@@ -14,10 +15,10 @@ cloudinary.config({
  * @param {string} folder     - Cloudinary folder path (e.g. "site-pilot/logos").
  * @returns {Promise<string>}   The secure HTTPS URL of the uploaded asset.
  */
-export async function uploadToCloudinary(fileBuffer, folder = 'site-pilot') {
+export async function uploadToCloudinary(fileBuffer, folder = CLOUDINARY_CONSTANTS.DEFAULT_FOLDER) {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder, resource_type: 'auto' },
+      { folder, resource_type: CLOUDINARY_CONSTANTS.RESOURCE_TYPE_AUTO },
       (error, result) => {
         if (error) return reject(error);
         resolve(result.secure_url);
@@ -34,12 +35,12 @@ export async function uploadToCloudinary(fileBuffer, folder = 'site-pilot') {
 export async function deleteFromCloudinary(secureUrl) {
   try {
     // Extract public_id from URL like https://res.cloudinary.com/<cloud>/image/upload/v123/folder/filename.ext
-    const parts = secureUrl.split('/upload/');
+    const parts = secureUrl.split(CLOUDINARY_CONSTANTS.UPLOAD_PATH_DELIMITER);
     if (parts.length < 2) return;
     const publicIdWithExt = parts[1].replace(/^v\d+\//, '');  // strip version
     const publicId = publicIdWithExt.replace(/\.[^/.]+$/, ''); // strip extension
     await cloudinary.uploader.destroy(publicId);
   } catch (err) {
-    console.error('Cloudinary delete error:', err.message);
+    console.error(CLOUDINARY_CONSTANTS.DELETE_ERROR_LOG, err.message);
   }
 }

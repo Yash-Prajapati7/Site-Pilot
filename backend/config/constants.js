@@ -161,6 +161,14 @@ export const AUTH_CONSTANTS = Object.freeze({
   AUTH_HEADER_PREFIX: 'Bearer ',
 });
 
+// Cloudinary Upload & Asset Constants
+export const CLOUDINARY_CONSTANTS = Object.freeze({
+  DEFAULT_FOLDER: 'site-pilot',
+  RESOURCE_TYPE_AUTO: 'auto',
+  UPLOAD_PATH_DELIMITER: '/upload/',
+  DELETE_ERROR_LOG: '[CLOUDINARY] [ERROR] Cloudinary delete error:',
+});
+
 // Granular RBAC Permissions
 export const PERMISSIONS = Object.freeze({
   'website.create': [ROLES.OWNER, ROLES.ADMIN],
