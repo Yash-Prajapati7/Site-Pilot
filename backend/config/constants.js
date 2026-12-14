@@ -151,7 +151,7 @@ export const ALL_GENERATION_MODES = Object.freeze(Object.values(GENERATION_MODE)
 export const AI_CONFIG = Object.freeze({
   TARGET: 'frontend',
   PROVIDER: 'vercel-ai',
-  MODEL: 'inception/mercury-2.5',
+  MODEL: 'inception/mercury-3',
   REASONING: 'high',
 });
 
